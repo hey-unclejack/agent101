@@ -8,7 +8,6 @@ theme:
   name: material
   language: en
   features:
-    - navigation.instant
     - navigation.tabs
     - navigation.sections
     - navigation.top
@@ -30,7 +29,27 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
 plugins:
-  - search
+  - search:
+      lang:
+        - en
+        - zh
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: zh-TW
+          name: 繁體中文
+          build: true
+          nav_translations:
+            Course: 課程
+            Home: 首頁
+            Course Outline: 課程總綱
+            "01. What Is an Agent?": "01. 什麼是 Agent？"
 markdown_extensions:
   - admonition
   - attr_list
@@ -54,35 +73,7 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
-  - Home: index.md
-  - Course Outline: outline.md
   - Course:
+      - Home: index.md
+      - Course Outline: outline.md
       - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md
-      - "01. 什麼是 Agent？": sections/01-what-is-an-agent/index_zh.md
-  - Fundamentals:
-      - Overview: fundamentals/index.md
-      - What is an Agent?: fundamentals/what-is-an-agent.md
-      - Agent Architecture: fundamentals/architecture.md
-      - Agent vs Workflow: fundamentals/agent-vs-workflow.md
-  - Core Components:
-      - Overview: components/index.md
-      - Planning & Reasoning: components/planning-reasoning.md
-      - Memory: components/memory.md
-      - Tools: components/tools.md
-  - Frameworks:
-      - Overview: frameworks/index.md
-      - Framework Comparison: frameworks/comparison.md
-  - Design Patterns:
-      - Overview: patterns/index.md
-      - ReAct: patterns/react.md
-      - Multi-Agent: patterns/multi-agent.md
-      - Human-in-the-Loop: patterns/human-in-the-loop.md
-  - Engineering:
-      - Overview: engineering/index.md
-      - Evaluation: engineering/evaluation.md
-      - Observability: engineering/observability.md
-      - Deployment: engineering/deployment.md
-  - Experiments: experiments/index.md
-  - Blog: blog/index.md
-  - Glossary: glossary.md
-  - About: about.md

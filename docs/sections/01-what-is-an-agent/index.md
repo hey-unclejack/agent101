@@ -1,7 +1,5 @@
 # What Is an Agent?
 
-[繁體中文版](index_zh.md)
-
 *Uncle Jack's Agent Notes · Updated 2026-11-27 · About 7 minutes*
 
 <!-- lesson-layer: plain -->
