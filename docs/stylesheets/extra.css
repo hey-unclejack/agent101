@@ -1,0 +1,11 @@
+.agent101-wide-diagram {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block-end: 0.25rem;
+}
+
+.agent101-wide-diagram .mermaid,
+.agent101-wide-diagram .mermaid svg {
+  min-width: 680px;
+  max-width: none;
+}

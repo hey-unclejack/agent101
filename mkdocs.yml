@@ -28,6 +28,8 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+extra_css:
+  - stylesheets/extra.css
 plugins:
   - search:
       lang:
@@ -49,6 +51,7 @@ plugins:
             Home: 首頁
             Agent Notes: Agent 筆記
             "01. What Is an Agent?": "01. 什麼是 Agent？"
+            "02. LLM vs Agent": "02. LLM 與 Agent"
 markdown_extensions:
   - admonition
   - attr_list
@@ -75,3 +78,4 @@ nav:
   - Home: index.md
   - Agent Notes:
       - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md
+      - "02. LLM vs Agent": sections/02-llm-vs-agent/index.md
