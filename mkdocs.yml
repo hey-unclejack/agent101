@@ -1,0 +1,88 @@
+site_name: Agent 101
+site_description: AI Agent 學習、研究與實作知識庫 | A practical knowledge base for AI agents
+site_url: https://hey-unclejack.github.io/agent101/
+repo_url: https://github.com/hey-unclejack/agent101
+repo_name: hey-unclejack/agent101
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Home: index.md
+  - Course Outline: outline.md
+  - Course:
+      - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md
+      - "01. 什麼是 Agent？": sections/01-what-is-an-agent/index_zh.md
+  - Fundamentals:
+      - Overview: fundamentals/index.md
+      - What is an Agent?: fundamentals/what-is-an-agent.md
+      - Agent Architecture: fundamentals/architecture.md
+      - Agent vs Workflow: fundamentals/agent-vs-workflow.md
+  - Core Components:
+      - Overview: components/index.md
+      - Planning & Reasoning: components/planning-reasoning.md
+      - Memory: components/memory.md
+      - Tools: components/tools.md
+  - Frameworks:
+      - Overview: frameworks/index.md
+      - Framework Comparison: frameworks/comparison.md
+  - Design Patterns:
+      - Overview: patterns/index.md
+      - ReAct: patterns/react.md
+      - Multi-Agent: patterns/multi-agent.md
+      - Human-in-the-Loop: patterns/human-in-the-loop.md
+  - Engineering:
+      - Overview: engineering/index.md
+      - Evaluation: engineering/evaluation.md
+      - Observability: engineering/observability.md
+      - Deployment: engineering/deployment.md
+  - Experiments: experiments/index.md
+  - Blog: blog/index.md
+  - Glossary: glossary.md
+  - About: about.md

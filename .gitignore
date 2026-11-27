@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+site/
+.cache/
+
+# Local agent instructions, skills, and working files
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+.agents/
+.codex/
+.claude/
+.agent-work/
+.github/copilot-instructions.md
+.github/instructions/
