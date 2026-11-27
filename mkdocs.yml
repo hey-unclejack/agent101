@@ -46,9 +46,8 @@ plugins:
           name: 繁體中文
           build: true
           nav_translations:
-            Course: 課程
             Home: 首頁
-            Course Outline: 課程總綱
+            Agent Notes: Agent 筆記
             "01. What Is an Agent?": "01. 什麼是 Agent？"
 markdown_extensions:
   - admonition
@@ -73,7 +72,6 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
-  - Course:
-      - Home: index.md
-      - Course Outline: outline.md
+  - Home: index.md
+  - Agent Notes:
       - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md

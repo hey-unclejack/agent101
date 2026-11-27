@@ -1,6 +1,6 @@
 # 什麼是 Agent？
 
-*Uncle Jack（傑克叔叔）的 Agent 筆記 · 更新於 2026-11-27 · 約 7 分鐘*
+*Uncle Jack 的 Agent 筆記 · 更新於 2026-11-27 · 約 7 分鐘*
 
 <!-- lesson-layer: plain -->
 
