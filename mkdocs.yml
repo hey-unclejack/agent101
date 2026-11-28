@@ -53,6 +53,7 @@ plugins:
             "01. What Is an Agent?": "01. 什麼是 Agent？"
             "02. LLM vs Agent": "02. LLM 與 Agent"
             "03. Agent vs Workflow": "03. Agent 與工作流程"
+            "04. Agent Architecture: Model and Harness": "04. Agent 架構：Model 與 Harness"
 markdown_extensions:
   - admonition
   - attr_list
@@ -81,3 +82,4 @@ nav:
       - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md
       - "02. LLM vs Agent": sections/02-llm-vs-agent/index.md
       - "03. Agent vs Workflow": sections/03-agent-vs-workflow/index.md
+      - "04. Agent Architecture: Model and Harness": sections/04-agent-architecture-model-and-harness/index.md
