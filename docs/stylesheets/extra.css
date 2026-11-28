@@ -9,3 +9,26 @@
   min-width: 680px;
   max-width: none;
 }
+
+.agent101-flow-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.agent101-flow-panel {
+  min-width: 0;
+}
+
+.agent101-flow-panel .mermaid,
+.agent101-flow-panel .mermaid svg {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 48rem) {
+  .agent101-flow-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
