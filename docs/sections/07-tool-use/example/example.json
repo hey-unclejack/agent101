@@ -1,0 +1,14 @@
+{
+  "runtime": "Python 3.10+; standard library only",
+  "learning_objectives": [
+    "Route two named task requests to their matching application functions",
+    "Route a second named task through the same handler map and return errors for unsupported requests"
+  ],
+  "checks": [
+    {
+      "name": "standard-library unit tests",
+      "command": ["python3", "-m", "unittest", "-v"],
+      "timeout_seconds": 30
+    }
+  ]
+}

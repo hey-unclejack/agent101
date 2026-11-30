@@ -2,7 +2,13 @@
 
 # --8<-- [start:complete-program]
 MODEL = "gpt-5.4-mini-2026-03-17"
-PROMPT = "Write one short, polite reply to: 'I will be 10 minutes late.'"
+PROMPT = (
+    "Summarize this fictional job posting in three plain-language bullets. "
+    "Role: Customer Support Associate. Company: Northstar Books. "
+    "Location: Taipei. Work: answer customer questions and update account "
+    "records. Requirements: clear writing and one year of customer service "
+    "experience. Application deadline: 2027-12-15."
+)
 
 
 def ask_model(prompt, client):

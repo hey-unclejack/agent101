@@ -7,7 +7,7 @@ from agent_loop import (
     ModelTurn,
     ToolCall,
     agent_loop,
-    execute_pantry_tool,
+    execute_job_tool,
     run_agent,
 )
 
@@ -16,7 +16,11 @@ def response(response_id, output, output_text=""):
     return SimpleNamespace(id=response_id, output=output, output_text=output_text)
 
 
-def function_call(call_id="call-1", name="check_pantry", arguments="{}"):
+def function_call(
+    call_id="call-1",
+    name="search_saved_jobs",
+    arguments='{"keyword": "Customer Support Associate"}',
+):
     return SimpleNamespace(
         type="function_call",
         call_id=call_id,
@@ -32,7 +36,11 @@ class AgentLoopTests(unittest.TestCase):
                 create=Mock(
                     side_effect=[
                         response("response-1", [function_call()]),
-                        response("response-2", [], "There is no milk recorded."),
+                        response(
+                            "response-2",
+                            [],
+                            "The Customer Support Associate opening is at Northstar Books in Taipei.",
+                        ),
                     ]
                 )
             )
@@ -40,7 +48,10 @@ class AgentLoopTests(unittest.TestCase):
 
         answer = run_agent(client)
 
-        self.assertEqual(answer, "There is no milk recorded.")
+        self.assertEqual(
+            answer,
+            "The Customer Support Associate opening is at Northstar Books in Taipei.",
+        )
         self.assertEqual(client.responses.create.call_count, 2)
         second_request = client.responses.create.call_args_list[1]
         self.assertEqual(second_request.kwargs["previous_response_id"], "response-1")
@@ -50,7 +61,7 @@ class AgentLoopTests(unittest.TestCase):
                 {
                     "type": "function_call_output",
                     "call_id": "call-1",
-                    "output": "Milk: 0 cartons recorded.",
+                        "output": '[{"title": "Customer Support Associate", "company": "Northstar Books", "location": "Taipei"}]',
                 }
             ],
         )
@@ -69,7 +80,18 @@ class AgentLoopTests(unittest.TestCase):
 
     def test_unknown_tool_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unknown tool"):
-            execute_pantry_tool("delete_files", {})
+            execute_job_tool("delete_saved_jobs", {"keyword": "support"})
+
+    def test_saved_job_search_returns_only_matching_public_fields(self):
+        result = execute_job_tool(
+            "search_saved_jobs", {"keyword": "Customer Support Associate"}
+        )
+
+        self.assertEqual(result, '[{"title": "Customer Support Associate", "company": "Northstar Books", "location": "Taipei"}]')
+
+    def test_job_search_requires_a_keyword(self):
+        with self.assertRaisesRegex(ValueError, "keyword"):
+            execute_job_tool("search_saved_jobs", {})
 
     def test_request_limit_stops_before_unmatched_tool_execution(self):
         calls = []
@@ -79,13 +101,17 @@ class AgentLoopTests(unittest.TestCase):
             return ModelTurn(
                 state=f"response-{len(calls)}",
                 text="",
-                tool_calls=[ToolCall("call-1", "check_pantry", {})],
+                tool_calls=[ToolCall(
+                    "call-1",
+                    "search_saved_jobs",
+                    {"keyword": "support"},
+                )],
             )
 
-        execute_tool = Mock(return_value="Milk: 0 cartons recorded.")
+        execute_tool = Mock(return_value="[]")
 
         with self.assertRaisesRegex(RuntimeError, "Stopped before"):
-            agent_loop("Should I buy milk?", ask_model, execute_tool, max_requests=2)
+            agent_loop("Find a saved job.", ask_model, execute_tool, max_requests=2)
 
         self.assertEqual(len(calls), 2)
         execute_tool.assert_called_once()

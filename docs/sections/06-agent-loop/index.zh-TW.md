@@ -1,139 +1,90 @@
 # Agent Loop
 
-*Uncle Jack 的 Agent 筆記 · 更新於 2026-11-30 · 約 8 分鐘*
+*Uncle Jack 的 Agent 筆記 · 更新於 2026-12-01 · 約 8 分鐘*
 
-我可以問自己要不要買牛奶，但模型看不到家裡還剩多少。它可以請應用程式查詢
-紀錄；應用程式執行查詢、傳回結果，模型再根據結果完成回答。
+模型可以用一次回覆摘要職缺。但如果我問「我收藏了哪個職缺」，答案在應用程式保存的清單裡，模型自己看不到。應用程式必須讓模型提出查詢、執行查詢，再把結果交回去。
 
-這多出來的一趟，就是 **Agent Loop** 的作用：應用程式和模型輪流處理，直到模型
-有了答案，或應用程式停止這次執行。模型提出操作請求，只代表它提出一個要求。
-實際工作仍要由 Python 或應用程式的其他部分執行。
-
-```mermaid
-sequenceDiagram
-    %% visual-id: agent-loop-handoff
-    accTitle: 應用程式將查詢結果傳回模型
-    accDescr: 使用者問應用程式是否需要買牛奶。應用程式先向模型提出請求。如果模型要求查詢食物櫃，而且請求上限允許再呼叫一次模型，應用程式就讀取本機紀錄，再把結果隨後續請求傳回模型。這個互動可以重複。如果模型在上限內傳回最終文字，應用程式就顯示答案；如果先達到上限，應用程式會說明尚未取得最終答案。
-    actor Person as 使用者
-    participant App as 應用程式
-    participant Model as 模型
-    Person->>App: 詢問是否要買牛奶
-    App->>Model: 傳送問題
-    loop 收到操作請求且尚有額度
-        Model-->>App: 要求查詢食物櫃
-        App->>App: 讀取本機食物櫃紀錄
-        App->>Model: 傳回結果並提出後續請求
-    end
-    alt 上限內收到最終文字
-        Model-->>App: 傳回最終答案
-        App-->>Person: 顯示答案
-    else 先達到請求上限
-        App-->>Person: 說明尚未取得最終答案
-    end
-```
-
-如果模型已經有足夠資訊，loop 可能不需要查詢就結束。如果它請應用程式查一件事，
-就能把查到的結果用在回答裡。應用程式只提供願意執行的操作；模型本身無法直接
-查看家裡的食物櫃。
-
-當答案需要請求以外的資訊時，這種互動就有幫助，例如最新紀錄或本機檔案。但它會
-多一次模型請求，也可能增加延遲或費用。loop 不會讓紀錄自動變準確，也無法保證
-模型正確理解結果。如果請求裡已經有需要的資訊，通常一次模型呼叫就夠了。
+第 5 章中，我請模型摘要一則虛構職缺：Northstar Books 的 Customer Support Associate。現在我想知道自己收藏的是哪家公司、工作地點在哪裡。這個小小的差別——答案來自應用程式保存的資料，而不是提示詞裡的資料——就是一次模型呼叫變成 loop 的原因。
 
 <!-- lesson-layer: plain -->
 
-## 請求不是實際操作
+## 模型提出請求，應用程式負責查詢
 
-第 5 章中，一次請求會產生一次回答。Agent Loop 多了一個交接：模型可以傳回一個
-結構化的**工具請求**，也就是請應用程式執行某項具名操作的訊息。應用程式會判斷
-自己是否認得這項請求，再執行自己的程式碼並傳回結果。接著模型可以再次回應。
+應用程式先把問題交給模型。模型可能會要求搜尋收藏職缺。這個請求本身不是搜尋，就像請人查看文件櫃一樣：提出請求的人還沒有打開抽屜。
 
-OpenAI 與 Anthropic 的 API 文件都呈現這種呼叫與回傳流程，但訊息格式各有不同。OpenAI
-說明，function call 是一段多步驟互動，由應用程式執行函式並回傳結果。Anthropic
-也說明相同的用戶端執行方式，只是使用不同的區塊名稱。共通的是交接方式；請求欄位
-則是供應商特定的格式。
-[OpenAI Function calling](https://developers.openai.com/api/docs/guides/function-calling)、
-[Anthropic How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)
+接著，應用程式執行搜尋，把結果交回模型。模型才能根據結果回答。整個循環很簡單：提出請求、執行要求的工作、交回結果，讓模型繼續回應。
+
+有時模型不需要查詢就能回答；有時搜尋不到符合條件的職缺。這兩種情況都需要有結束方式。應用程式也要設定次數上限，避免流程不斷提出更多請求。
+
+當答案依賴應用程式保存的資料，例如收藏職缺清單，這種做法就很有用。但 loop 不會自動更新舊資料，也不保證模型會提出正確的查詢或正確描述結果。搜尋由應用程式執行，何時停止也由應用程式決定。
+
+## 一次請求、一段交接、一個停止條件
+
+第一個問題會區分模型是否提出工作請求。若沒有，應用程式會顯示模型回傳的文字，或回報模型沒有提供答案。若有工作請求，應用程式會先檢查請求次數上限，再決定是否執行。
+
+```mermaid
+flowchart TD
+    %% visual-id: agent-loop-job-search
+    accTitle: 求職助手的 loop 如何繼續或停止
+    accDescr: 使用者詢問收藏的職缺。應用程式請模型回覆。如果模型提出工作請求，應用程式會檢查是否已達請求上限。若還能繼續，應用程式就搜尋收藏職缺、把結果交回模型，再請模型回覆。若已達上限，應用程式會回報流程停止且尚未收到最終答案。如果模型沒有提出工作請求，應用程式會顯示模型回傳的最終文字，或回報模型沒有提供答案。
+    start([使用者詢問收藏的職缺]) --> ask[請模型提供下一個回應]
+    ask --> operation{模型是否提出工作請求？}
+    operation -->|是| limit{是否已達請求上限？}
+    limit -->|否| search[搜尋應用程式的收藏職缺清單]
+    search --> result[把查詢結果交回模型]
+    result --> ask
+    limit -->|是| stop[回報流程停止，尚未取得答案]
+    operation -->|否| answer{模型是否回傳最終文字？}
+    answer -->|是| show[向使用者顯示答案]
+    answer -->|否| empty[回報模型沒有提供答案]
+```
+
+重點是各自負責的工作：模型可以提出請求，但由應用程式執行、回傳結果，並設定停止條件。
 
 <!-- lesson-layer: advanced -->
 
-## 讓 loop 與食物櫃分開
+## 讓 loop 可以重複使用
 
-loop 不該需要知道什麼是食物櫃，也不該知道接上哪家模型。我會傳入兩個 callback
-（回呼函式）：`ask_model` 取得下一次模型回應；`execute_tool` 執行收到的操作。
-loop 收到的是簡化過的模型回應格式，供應商專屬的識別資料留在 adapter 裡。
+Loop 不應該認識職缺資料或綁定特定模型服務。它會收到兩個函式：一個詢問模型的下一個回應，另一個執行模型要求的工作。把函式交給程式的另一部分，讓對方之後需要時呼叫，這種函式常稱為 **callback**。
 
-第一部分定義操作請求和模型回應。`state` 對 loop 來說是不透明的資料：它會攜帶所選
-供應商需要的續接標記，但 loop 不會解讀供應商格式。
+首先，範例用一種簡單格式表示模型回應和工作請求。Loop 使用這個共用格式，不必知道各家服務使用哪些欄位：
 
 ```python
 --8<-- "sections/06-agent-loop/example/agent_loop.py:turn-types"
 ```
 
-接著，可重用的核心會要求一個模型回應。如果裡面有工具請求，loop 就把它交給提供的
-執行函式，再帶著結果詢問模型。若回應已有最終文字，就直接傳回。請求上限可避免
-模型持續要求操作、讓 loop 永遠跑下去；若達到上限仍沒有最終答案，程式會回報錯誤，
-不會編造答案。
+Loop 先詢問模型。若收到最終答案，就結束；若收到工作請求，就交給提供的執行函式，並在下一次詢問模型時附上結果。請求次數上限則避免流程一直重複：
 
 ```python
 --8<-- "sections/06-agent-loop/example/agent_loop.py:agent-loop"
 ```
 
-## 接上真實模型和一項本機操作
-
-我沿用第 5 章使用的 OpenAI Python SDK 和 GPT-5.4 mini 固定版本。這只是其中一種
-供應商 adapter，並不是所有模型都共用的介面。Responses API 可能傳回一個類型為
-`function_call` 的項目。這個項目描述操作請求，本身不會執行 Python 函式。
-[OpenAI Function calling](https://developers.openai.com/api/docs/guides/function-calling)
-
-第一次請求會送出任務和一項函式說明。收到請求後，adapter 會把供應商項目轉成簡化的
-`ToolCall`。Python 執行操作之後，adapter 會把結果放進 `function_call_output` 項目，
-並用 `call_id` 對應原本的請求。後續請求則透過前一個 `response_id` 設定
-`previous_response_id`。這些欄位屬於這家 API；其他供應商會有自己的續接方式和結果格式。
-[Responses API 對話狀態](https://developers.openai.com/api/docs/guides/conversation-state)
+OpenAI adapter 會在共用格式與 Responses API 之間轉換。例如，它會讀取服務回傳的 function-call 項目，並確認結果對應到哪一項請求。其他服務可能使用不同欄位或對話格式。（[OpenAI Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[Responses API conversation state](https://developers.openai.com/api/docs/guides/conversation-state)，查閱日期：2026-12-01。）
 
 ```python
 --8<-- "sections/06-agent-loop/example/agent_loop.py:openai-adapter"
 ```
 
-這個範例只提供一項唯讀的食物櫃查詢。執行函式只接受認得的函式名稱，並讀取記憶體中
-固定的資料。它不會修改購物清單，也不會連接真實食物櫃。模型傳來的參數仍然是輸入，
-所以應用程式會檢查函式名稱，而不會照著任意名稱執行。第 7 章會深入說明工具格式設計、
-更多驗證、會改變外部狀態的操作和權限。
+應用程式的工作會搜尋兩則虛構的收藏職缺，只回傳符合條件的職稱、公司和地點。它不會代替使用者投履歷，也不會聯絡雇主：
 
 ```python
---8<-- "sections/06-agent-loop/example/agent_loop.py:pantry-adapter"
+--8<-- "sections/06-agent-loop/example/agent_loop.py:job-search-adapter"
 ```
 
-這些部分組成一支可以執行的程式。adapter 也設定
-`parallel_tool_calls=False`，讓這個 OpenAI 範例每次模型回應最多處理一項函式請求。
-這樣能讓交接保持精簡；多項呼叫與執行順序留到下一章。loop 可能呼叫模型好幾次，
-程式最多提出三次模型請求。執行前請確認模型權限和[目前 API 價格](https://developers.openai.com/api/docs/pricing)。
-[GPT-5.4 mini 模型頁面](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
+以下是組合完成的程式。設定 API key 後，它會真的向模型送出請求；職缺資料仍是固定的教學資料：
 
 ```python
 --8<-- "sections/06-agent-loop/example/agent_loop.py:complete-program"
 ```
 
-範例需要 Python 3.10 或更新版本，以及 `openai==3.60.0`。請依照
-[範例說明](example/README.zh-TW.md) 安裝並執行；key 應放在
-`OPENAI_API_KEY` 環境變數，不要寫進程式碼。單元測試使用預先準備的模型回應，不會
-呼叫 API，也不會產生費用。它能檢查應用程式交接流程，無法證明真實模型一定會呼叫
-工具或給出正確答案。[OpenAI Python SDK v3.60.0](https://github.com/openai/openai-python/releases/tag/v3.60.0)，
-檢視日期：2026-11-30。
+範例需要 Python 3.10 以上版本、`openai==3.60.0`、網路連線和 `OPENAI_API_KEY`。一次執行可能呼叫模型多次，並依 token 用量產生費用。[範例說明](example/README.zh-TW.md)列有安裝和執行方式。測試使用預先準備的回應，不需要 API key 或網路，因此只能檢查應用程式的交接流程，不能證明真實模型一定會選擇搜尋，或正確描述結果。
 
-我也參考 shareAI-lab 的 [Agent Loop 範例](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py)：
-詢問模型、處理工具請求、傳回結果，再次詢問。那支可執行的 coding Agent 範例把 loop
-接到特定供應商和 Bash。這裡則把 loop 核心、供應商 adapter 和本機操作分開，讓讀者看出
-循環中哪些部分可以重用。參考資料檢視日期：2026-11-30。
-
-可重用的概念很簡單：**模型可以提出操作請求；應用程式負責執行、回傳結果，並決定何時停止。**
+第 7 章會加入更多具名工作，並說明應用程式如何把每項請求接到可執行的工作。若想從原始碼了解 Pi 的實作，可以接著讀[進階：拆解 Pi 的 Agent Loop](advanced-pi-1-loop-boundary.zh-TW.md)（選讀）。目前先記住這個可重複使用的想法：**詢問模型、由應用程式執行模型要求的工作、交回結果，收到答案或達到請求上限時停止。**
 
 ## 參考資料
 
-- OpenAI，[Function calling](https://developers.openai.com/api/docs/guides/function-calling)，檢視日期：2026-11-30。
-- OpenAI，[Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)，檢視日期：2026-11-30。
-- OpenAI，[GPT-5.4 mini model](https://developers.openai.com/api/docs/models/gpt-5.4-mini)，檢視日期：2026-11-30。
-- OpenAI，[`openai-python` v3.60.0](https://github.com/openai/openai-python/releases/tag/v3.60.0)，發布於 2026-11-26；檢視日期：2026-11-30。
-- Anthropic，[How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)，檢視日期：2026-11-30。
-- shareAI-lab，[`s01_agent_loop/code.py`](https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop/code.py)，檢視日期：2026-11-30。
+- OpenAI，[Function calling](https://developers.openai.com/api/docs/guides/function-calling)，查閱日期：2026-12-01。
+- OpenAI，[Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)，查閱日期：2026-12-01。
+- OpenAI，[GPT-5.4 mini model](https://developers.openai.com/api/docs/models/gpt-5.4-mini)，查閱日期：2026-12-01。
+- OpenAI，[`openai-python` v3.60.0](https://github.com/openai/openai-python/releases/tag/v3.60.0)，發布於 2026-11-26；查閱日期：2026-12-01。
+- Anthropic，[How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)，查閱日期：2026-12-01。

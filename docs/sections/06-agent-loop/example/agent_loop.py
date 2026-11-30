@@ -3,29 +3,51 @@
 from dataclasses import dataclass
 import json
 
-from openai import OpenAI
-
 # --8<-- [start:complete-program]
 MODEL = "gpt-5.4-mini-2026-03-17"
 MAX_MODEL_REQUESTS = 3
-TASK = "Should I buy milk? Check the pantry record before answering."
+TASK = (
+    "Find the Customer Support Associate job I saved and tell me the company "
+    "and location. Use the saved-job search if you need the local record."
+)
 
 TOOLS = [
     {
         "type": "function",
-        "name": "check_pantry",
-        "description": "Check the example pantry's recorded milk quantity.",
+        "name": "search_saved_jobs",
+        "description": (
+            "Search saved job postings by title, company, or location. "
+            "Return matching titles, companies, and locations."
+        ),
         "parameters": {
             "type": "object",
-            "properties": {},
-            "required": [],
+            "properties": {
+                "keyword": {
+                    "type": "string",
+                    "description": "A word or phrase to find in saved postings.",
+                }
+            },
+            "required": ["keyword"],
             "additionalProperties": False,
         },
         "strict": True,
     }
 ]
 
-PANTRY = {"milk": 0}
+SAVED_JOBS = [
+    {
+        "title": "Customer Support Associate",
+        "company": "Northstar Books",
+        "location": "Taipei",
+        "deadline": "2027-12-15",
+    },
+    {
+        "title": "Operations Coordinator",
+        "company": "Harbor Works",
+        "location": "Taipei",
+        "deadline": "2027-12-05",
+    },
+]
 
 
 # --8<-- [start:turn-types]
@@ -129,14 +151,34 @@ def ask_openai(task, state, tool_results, client):
 # --8<-- [end:openai-adapter]
 
 
-# --8<-- [start:pantry-adapter]
-def execute_pantry_tool(name, arguments):
-    """Run the one allowed, read-only lookup in the local teaching fixture."""
-    if name != "check_pantry":
+# --8<-- [start:job-search-adapter]
+def search_saved_jobs(keyword):
+    """Search fictional saved postings and return a small result set."""
+    if not isinstance(keyword, str) or not keyword.strip():
+        raise ValueError("keyword must be a non-empty string.")
+
+    term = keyword.casefold().strip()
+    matches = []
+    for job in SAVED_JOBS:
+        searchable = " ".join(
+            (job["title"], job["company"], job["location"])
+        ).casefold()
+        if term in searchable:
+            matches.append({
+                "title": job["title"],
+                "company": job["company"],
+                "location": job["location"],
+            })
+    return json.dumps(matches)
+
+
+def execute_job_tool(name, arguments):
+    """Run the one allowed, read-only search in the local teaching fixture."""
+    if name != "search_saved_jobs":
         raise ValueError(f"Unknown tool: {name}")
-    if arguments:
-        raise ValueError("check_pantry does not accept arguments in this example.")
-    return f"Milk: {PANTRY['milk']} cartons recorded."
+    if not isinstance(arguments, dict) or set(arguments) != {"keyword"}:
+        raise ValueError("search_saved_jobs requires only a keyword argument.")
+    return search_saved_jobs(arguments["keyword"])
 
 
 def run_agent(client, task=TASK):
@@ -144,11 +186,13 @@ def run_agent(client, task=TASK):
     def ask_model(task, state, tool_results):
         return ask_openai(task, state, tool_results, client)
 
-    return agent_loop(task, ask_model, execute_pantry_tool)
-# --8<-- [end:pantry-adapter]
+    return agent_loop(task, ask_model, execute_job_tool)
+# --8<-- [end:job-search-adapter]
 
 
 def main():
+    from openai import OpenAI
+
     client = OpenAI()
     print(run_agent(client))
 

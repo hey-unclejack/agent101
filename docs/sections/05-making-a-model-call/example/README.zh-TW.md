@@ -57,10 +57,12 @@ Windows PowerShell：
 .venv\Scripts\python.exe call_model.py
 ```
 
-預期結果：程式會為範例訊息印出一段簡短、有禮貌的回覆，例如：
+預期結果：程式會為範例職缺印出簡短摘要，例如：
 
 ```text
-No problem, thanks for letting me know. See you soon.
+- Customer Support Associate at Northstar Books in Taipei.
+- The job involves answering customer questions and updating account records.
+- It asks for clear writing and lists a deadline of 2027-12-15.
 ```
 
 這段文字由模型即時產生，每次措辭可能不同。
@@ -81,5 +83,5 @@ python3 -m unittest -v
 - 這是 OpenAI 專用的單次 API 呼叫；其他供應商使用不同的用戶端和請求格式。
 - 程式不會保留先前訊息、呼叫工具或對回覆採取行動。
 - 模型可能產生錯誤或不適合使用的文字，請先檢查再採用。
-- 範例訊息是虛構的。未經適當授權，不要送出私人訊息或個人資料。
+- 範例職缺是虛構的。未經適當授權，不要送出私人求職資料或個人資料。
 - API 權限、模型供應情況和價格都可能改變。正式呼叫前請查看官方[模型頁面](https://developers.openai.com/api/docs/models/gpt-5.4-mini)和[價格頁面](https://developers.openai.com/api/docs/pricing)。
