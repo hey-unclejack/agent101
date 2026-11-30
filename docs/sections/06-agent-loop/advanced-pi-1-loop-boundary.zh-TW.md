@@ -1,4 +1,4 @@
-# Agent Loop：Pi（1）— 讀懂 Pi 的核心循環（選讀）
+# 進階：拆解 Pi 的 Agent Loop（選讀）
 
 *Uncle Jack 的 Agent 筆記 · 更新於 2026-11-30 · 約 7 分鐘*
 

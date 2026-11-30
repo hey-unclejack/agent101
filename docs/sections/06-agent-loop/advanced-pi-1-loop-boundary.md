@@ -1,4 +1,4 @@
-# Agent Loop: Pi (1) — Reading Pi's Core Loop (Optional)
+# Advanced: Dissecting Pi's Agent Loop (Optional)
 
 *Uncle Jack's Agent Notes · Updated 2026-11-30 · About 7 minutes*
 

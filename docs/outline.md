@@ -30,7 +30,7 @@ or unpublished optional reading must never block a later required chapter.
 
 | Chapter | English title | Page | Focus |
 | --- | --- | --- | --- |
-| 6. Agent Loop | Agent Loop: Pi (1) — Reading Pi's Core Loop (Optional) | `sections/06-agent-loop/advanced-pi-1-loop-boundary.md` | Read the `runLoop` implementation in Pi `v1.7.0`: how it requests a response, recognizes tool calls, returns results to context, and decides whether another turn is needed. Keep tool execution internals opaque. |
+| 6. Agent Loop | Advanced: Dissecting Pi's Agent Loop (Optional) | `sections/06-agent-loop/advanced-pi-1-loop-boundary.md` | Read the `runLoop` implementation in Pi `v1.7.0`: how it requests a response, recognizes tool calls, returns results to context, and decides whether another turn is needed. Keep tool execution internals opaque. |
 | 6. Agent Loop | Agent Loop: Pi (2) — Streaming and Continuation Around the Loop (Optional) | `sections/06-agent-loop/advanced-pi-2-one-run.md` | A deeper follow-up on streamed events, abort handling, steering and follow-up messages, and continuation hooks surrounding the core cycle; leave tool design to Chapter 7. |
 
 Each Pi reading must use a release tag or commit permalink and record the date
