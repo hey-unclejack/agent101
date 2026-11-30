@@ -56,6 +56,9 @@ plugins:
             "04. Agent Architecture: Model and Harness": "04. Agent 架構：Model 與 Harness"
             "05. Making a Model Call": "05. 呼叫一次模型"
             "06. Agent Loop": "06. Agent Loop"
+            "Core lesson": "主要文章"
+            "Agent Loop: Pi (1) — Reading Pi's Core Loop (Optional)": "Agent Loop：Pi（1）— 讀懂 Pi 的核心循環（選讀）"
+            "Agent Loop: Pi (2) — Streaming and Continuation Around the Loop (Optional)": "Agent Loop：Pi（2）— 循環周邊的串流與延續機制（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -90,4 +93,6 @@ nav:
       - "03. Agent vs Workflow": sections/03-agent-vs-workflow/index.md
       - "04. Agent Architecture: Model and Harness": sections/04-agent-architecture-model-and-harness/index.md
       - "05. Making a Model Call": sections/05-making-a-model-call/index.md
-      - "06. Agent Loop": sections/06-agent-loop/index.md
+      - "06. Agent Loop":
+          - "Core lesson": sections/06-agent-loop/index.md
+          - "Agent Loop: Pi (1) — Reading Pi's Core Loop (Optional)": sections/06-agent-loop/advanced-pi-1-loop-boundary.md

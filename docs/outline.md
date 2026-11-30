@@ -30,12 +30,14 @@ or unpublished optional reading must never block a later required chapter.
 
 | Chapter | English title | Page | Focus |
 | --- | --- | --- | --- |
-| 6. Agent Loop | Agent Loop: A Pi Deep Dive (Optional) | `sections/06-agent-loop/advanced.md` | Trace the generic agent loop through selected parts of Pi's agent runtime, and distinguish reusable loop behavior from Pi-specific application behavior. |
+| 6. Agent Loop | Agent Loop: Pi (1) — Reading Pi's Core Loop (Optional) | `sections/06-agent-loop/advanced-pi-1-loop-boundary.md` | Read the `runLoop` implementation in Pi `v1.7.0`: how it requests a response, recognizes tool calls, returns results to context, and decides whether another turn is needed. Keep tool execution internals opaque. |
+| 6. Agent Loop | Agent Loop: Pi (2) — Streaming and Continuation Around the Loop (Optional) | `sections/06-agent-loop/advanced-pi-2-one-run.md` | A deeper follow-up on streamed events, abort handling, steering and follow-up messages, and continuation hooks surrounding the core cycle; leave tool design to Chapter 7. |
 
-The Pi reading must use a release tag or commit permalink and record the date
-checked. Do not cite the moving `main` branch as the lasting source. Keep the
-reading focused on the agent loop; explain tool execution only as a delegated
-step and leave tool schemas, tool design, and tool implementation to Chapter 7.
-Pi is a case study, not a definition of all agents. When published, provide the
-matching Traditional Chinese page at `advanced.zh-TW.md` and nest the optional
-page under its parent chapter in MkDocs navigation.
+Each Pi reading must use a release tag or commit permalink and record the date
+checked. Do not cite the moving `main` branch as the lasting source. Pi (1)
+walks through the core `runLoop`; Pi (2) covers streaming and continuation
+behavior that would overload that first reading. Keep tool execution internals,
+tool schemas, and tool design for Chapter 7. Pi is a case study, not a
+definition of all agents. When published, provide a matching Traditional
+Chinese page using the same stable slug and nest each optional page under its
+parent chapter in MkDocs navigation.
