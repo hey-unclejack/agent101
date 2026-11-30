@@ -1,0 +1,19 @@
+{
+  "runtime": "Python 3.10+ with openai==3.60.0",
+  "learning_objectives": [
+    "Send one text prompt to the OpenAI Responses API and return the generated text",
+    "Verify request construction and response handling without a live API call"
+  ],
+  "checks": [
+    {
+      "name": "mocked standard-library unit test",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "timeout_seconds": 30
+    }
+  ]
+}

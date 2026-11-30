@@ -1,0 +1,20 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Observe a real model request a bounded operation and receive its result before continuing",
+    "Observe a provider adapter connect to a reusable loop and a separate local operation",
+    "Observe the loop stop when it reaches its model-request limit"
+  ],
+  "checks": [
+    {
+      "name": "standard-library unit tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "timeout_seconds": 30
+    }
+  ]
+}

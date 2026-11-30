@@ -54,7 +54,8 @@ plugins:
             "02. LLM vs Agent": "02. LLM 與 Agent"
             "03. Agent vs Workflow": "03. Agent 與工作流程"
             "04. Agent Architecture: Model and Harness": "04. Agent 架構：Model 與 Harness"
-            "05. Agent Loop": "05. Agent Loop"
+            "05. Making a Model Call": "05. 呼叫一次模型"
+            "06. Agent Loop": "06. Agent Loop"
 markdown_extensions:
   - admonition
   - attr_list
@@ -88,4 +89,5 @@ nav:
       - "02. LLM vs Agent": sections/02-llm-vs-agent/index.md
       - "03. Agent vs Workflow": sections/03-agent-vs-workflow/index.md
       - "04. Agent Architecture: Model and Harness": sections/04-agent-architecture-model-and-harness/index.md
-      - "05. Agent Loop": sections/05-agent-loop/index.md
+      - "05. Making a Model Call": sections/05-making-a-model-call/index.md
+      - "06. Agent Loop": sections/06-agent-loop/index.md
