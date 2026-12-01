@@ -1,4 +1,4 @@
-# Advanced: How Pi's Subagent Extension Delegates Work (Optional)
+# 14. (Optional) How Pi's Subagent Extension Delegates Work
 
 *Uncle Jack's Agent Notes · Pi `v1.7.0` · Source checked 2026-12-02 · About 8 minutes*
 

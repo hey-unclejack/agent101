@@ -1,4 +1,4 @@
-# 進階：Pi 如何把待辦清單保存在 Session History（選讀）
+# 09.（選讀）Pi 如何把待辦清單保存在 Session History
 
 *Uncle Jack 的 Agent 筆記 · 原始碼檢查日期：2026-12-01 · 約 6 分鐘*
 

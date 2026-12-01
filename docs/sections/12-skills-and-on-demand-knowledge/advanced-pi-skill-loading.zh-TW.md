@@ -1,4 +1,4 @@
-# 進階選讀：Pi 如何按需載入 Skill
+# 12.（選讀）Pi 如何按需載入 Skills
 
 *Uncle Jack 的 Agent 筆記 · 更新於 2026-12-02 · 約 6 分鐘*
 

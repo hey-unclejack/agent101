@@ -1,4 +1,4 @@
-# 進階：拆解 Pi 的 Agent Loop（選讀）
+# 06.（選讀）拆解 Pi 的 Agent Loop
 
 *Uncle Jack 的 Agent 筆記 · 更新於 2026-11-30 · 約 7 分鐘*
 

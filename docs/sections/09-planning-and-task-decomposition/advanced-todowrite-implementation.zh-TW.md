@@ -1,4 +1,4 @@
-# 進階：拆解 TodoWrite 的實作（選讀）
+# 09.（選讀）拆解 TodoWrite 的實作
 
 *Uncle Jack 的 Agent 筆記 · 更新於 2026-12-01 · 約 6 分鐘*
 

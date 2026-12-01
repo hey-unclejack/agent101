@@ -1,4 +1,4 @@
-# Advanced: Pi's Permission Gate and Its Limits (Optional)
+# 08. (Optional) Pi's Permission Gate and Its Limits
 
 *Uncle Jack's Agent Notes · Source checked 2026-12-01 · Pi commit `e44181f237a1fbe641ce71055a79ff214530aba4` · 5–7 min read*
 

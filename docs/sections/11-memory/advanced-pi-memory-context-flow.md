@@ -1,4 +1,4 @@
-# Advanced: How a Pi Memory Extension Connects Memory to Context (Optional)
+# 11. (Optional) How a Pi Memory Extension Connects Memory to Context
 
 *Uncle Jack's Agent Notes · Source checked 2026-12-01 · About 7 minutes*
 

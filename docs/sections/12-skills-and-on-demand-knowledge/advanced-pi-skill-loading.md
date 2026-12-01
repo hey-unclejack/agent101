@@ -1,4 +1,4 @@
-# Advanced: How Pi Loads Skills on Demand (Optional)
+# 12. (Optional) How Pi Loads Skills on Demand
 
 *Uncle Jack's Agent Notes · Updated 2026-12-02 · About 6 minutes*
 

@@ -1,4 +1,4 @@
-# Advanced: How Pi Handles Tool Call Batches (Optional)
+# 07. (Optional) How Pi Handles Tool Call Batches
 
 *Uncle Jack's Agent Notes · Updated 2026-12-01 · About 7 minutes*
 

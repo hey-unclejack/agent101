@@ -1,4 +1,4 @@
-# Advanced: Following One Pi Tool Call (Optional)
+# 07. (Optional) Following One Pi Tool Call
 
 *Uncle Jack's Agent Notes · Updated 2026-12-01 · About 7 minutes*
 

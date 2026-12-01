@@ -82,7 +82,7 @@ Here is the assembled program. With an API key, it sends real requests to a mode
 
 The example uses Python 3.10 or later, `openai==3.60.0`, network access, and `OPENAI_API_KEY`. A run may make several model requests and incur token charges. The [example README](example/README.md) has setup and run commands. Its tests use prepared responses, so they check the application's handoff without an API key or network. They do not prove that a live model will choose the search or describe the result correctly.
 
-Chapter 7 adds more named operations and explains how an application connects each request to work it can perform. For a source-level look at Pi, continue with [Advanced: Dissecting Pi's Agent Loop](advanced-pi-1-loop-boundary.md) as an optional reading. The reusable idea here is smaller: **ask the model, carry out a requested operation in the application, return its result, then stop when the model answers or the request limit is reached.**
+Chapter 7 adds more named operations and explains how an application connects each request to work it can perform. For a source-level look at Pi, continue with [Dissecting Pi's Agent Loop (optional reading)](advanced-pi-1-loop-boundary.md). The reusable idea here is smaller: **ask the model, carry out a requested operation in the application, return its result, then stop when the model answers or the request limit is reached.**
 
 ## References
 

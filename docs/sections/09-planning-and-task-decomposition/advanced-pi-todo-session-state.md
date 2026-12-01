@@ -1,4 +1,4 @@
-# Advanced: How Pi Keeps a To-Do List in Session History (Optional)
+# 09. (Optional) How Pi Keeps a To-Do List in Session History
 
 *Uncle Jack's Agent Notes · Source checked 2026-12-01 · About 6 minutes*
 

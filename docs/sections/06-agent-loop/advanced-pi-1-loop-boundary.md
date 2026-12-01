@@ -1,4 +1,4 @@
-# Advanced: Dissecting Pi's Agent Loop (Optional)
+# 06. (Optional) Dissecting Pi's Agent Loop
 
 *Uncle Jack's Agent Notes · Updated 2026-11-30 · About 7 minutes*
 

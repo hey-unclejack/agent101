@@ -1,4 +1,4 @@
-# Advanced: How Pi Compacts Context (Optional)
+# 10. (Optional) How Pi Compacts Context
 
 *Uncle Jack's Agent Notes · Pi `v1.7.0` source checked 2026-12-01 · About 7 minutes*
 

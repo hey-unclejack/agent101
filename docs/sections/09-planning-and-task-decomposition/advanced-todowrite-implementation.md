@@ -1,4 +1,4 @@
-# Advanced: Inside a TodoWrite Implementation (Optional)
+# 09. (Optional) Inside a TodoWrite Implementation
 
 *Uncle Jack's Agent Notes · Updated 2026-12-01 · About 6 minutes*
 

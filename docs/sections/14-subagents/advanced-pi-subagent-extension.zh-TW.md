@@ -1,4 +1,4 @@
-# 進階：Pi 的 Subagent 擴充如何委派工作（選讀）
+# 14.（選讀）Pi 的 Subagent 擴充如何委派工作
 
 *Uncle Jack 的 Agent 筆記 · Pi `v1.7.0` · 原始碼查閱日期：2026-12-02 · 約 8 分鐘*
 
