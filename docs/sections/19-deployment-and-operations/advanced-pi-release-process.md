@@ -43,7 +43,7 @@ sequenceDiagram
     Maintainer->>Local: Build unpublished candidate
     Local-->>Maintainer: Node and Bun artifacts
     alt Smoke checks pass
-        Maintainer->>Release: Run checks, tests, packed-install check; prepare release
+        Maintainer->>Release: Run checks, tests, packed-install check, then prepare release
         Release->>CI: Push version tag
         Note over CI: Tag starts distribution jobs
         par npm distribution
@@ -60,7 +60,7 @@ sequenceDiagram
             alt Nix build succeeds
                 CI->>Nix: Advance stable channel
             else Nix build fails
-                Note over Nix: Keep previous stable; ship a fix in a later release
+                Note over Nix: Keep previous stable and ship a fix in a later release
             end
         end
         opt npm publish or announcement fails
