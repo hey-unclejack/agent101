@@ -14,6 +14,8 @@
 | Tool Schema | 工具輸入的結構描述（schema）；指出可傳入哪些欄位及其資料型態 |
 | State | 狀態；目前任務執行所需的資料 |
 | Memory | 記憶；跨步驟或跨執行保存的資訊 |
+| Skill | 保留英文；可重複使用的任務指示與相關資源組合，是否能載入及執行依 Agent 用戶端而異 |
+| Progressive Disclosure | 漸進式揭露；依任務需要，先提供簡短說明，再載入完整指示或其他參考資源 |
 | Planning | 規劃；將目標拆成可執行步驟 |
 | ReAct | Reasoning + Acting；推理與行動交替的模式 |
 | RAG | Retrieval-Augmented Generation；檢索增強生成 |
@@ -22,4 +24,5 @@
 | Observability | 可觀測性；理解系統執行狀態與問題的能力 |
 | Evaluation | 評估；以測試與指標衡量系統品質 |
 | Multi-Agent | 多代理；多個 Agent 分工或協作 |
+| Subagent | 子 Agent；由另一個 Agent 委派子任務的 Agent，實際上下文與控制方式依實作而異 |
 | Prompt Injection | 提示注入；不可信內容試圖操控模型指令 |

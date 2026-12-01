@@ -76,6 +76,14 @@ plugins:
             "11. Memory": "11. 記憶"
             "Memory Overview": "記憶概要"
             "Advanced: How a Pi Memory Extension Connects Memory to Context (Optional)": "進階選讀：Pi 的記憶擴充如何把記憶帶進上下文（選讀）"
+            "12. Skills and On-Demand Knowledge": "12. Skills 與按需知識"
+            "Skills and On-Demand Knowledge Overview": "Skills 與按需知識概要"
+            "Advanced: How Pi Loads Skills on Demand (Optional)": "進階：Pi 如何按需載入 Skills（選讀）"
+            "13. Human-in-the-Loop": "13. Human-in-the-Loop"
+            "Human-in-the-Loop Overview": "Human-in-the-Loop 概要"
+            "14. Subagents": "14. Subagents"
+            "Subagents Overview": "Subagents 概要"
+            "Advanced: How Pi's Subagent Extension Delegates Work (Optional)": "進階：Pi 的 Subagent 擴充如何委派工作（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -130,3 +138,11 @@ nav:
       - "11. Memory":
           - "Memory Overview": sections/11-memory/index.md
           - "Advanced: How a Pi Memory Extension Connects Memory to Context (Optional)": sections/11-memory/advanced-pi-memory-context-flow.md
+      - "12. Skills and On-Demand Knowledge":
+          - "Skills and On-Demand Knowledge Overview": sections/12-skills-and-on-demand-knowledge/index.md
+          - "Advanced: How Pi Loads Skills on Demand (Optional)": sections/12-skills-and-on-demand-knowledge/advanced-pi-skill-loading.md
+      - "13. Human-in-the-Loop":
+          - "Human-in-the-Loop Overview": sections/13-human-in-the-loop/index.md
+      - "14. Subagents":
+          - "Subagents Overview": sections/14-subagents/index.md
+          - "Advanced: How Pi's Subagent Extension Delegates Work (Optional)": sections/14-subagents/advanced-pi-subagent-extension.md
