@@ -1,0 +1,15 @@
+{
+  "runtime": "Python 3.10+; standard library only",
+  "learning_objectives": [
+    "Check a named action before calling its handler",
+    "Allow a saved-job lookup, request confirmation for a fictional submission, and deny an unknown action",
+    "Verify that declined or denied actions never call a handler"
+  ],
+  "checks": [
+    {
+      "name": "standard-library permission-boundary tests",
+      "command": ["python3", "-m", "unittest", "-v"],
+      "timeout_seconds": 30
+    }
+  ]
+}
