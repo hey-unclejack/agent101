@@ -1,0 +1,15 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Persist a user-confirmed memory between separate command processes",
+    "Retrieve a memory using an explicit user and key scope",
+    "Correct and remove a saved memory"
+  ],
+  "checks": [
+    {
+      "name": "memory store unit and subprocess checks",
+      "command": ["python3", "-m", "unittest", "-v"],
+      "timeout_seconds": 30
+    }
+  ]
+}

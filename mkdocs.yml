@@ -73,6 +73,9 @@ plugins:
             "10. Context Management": "10. 上下文管理"
             "Context Management Overview": "上下文管理概要"
             "Advanced: How Pi Compacts Context (Optional)": "進階：Pi 如何壓縮上下文（選讀）"
+            "11. Memory": "11. 記憶"
+            "Memory Overview": "記憶概要"
+            "Advanced: How a Pi Memory Extension Connects Memory to Context (Optional)": "進階選讀：Pi 的記憶擴充如何把記憶帶進上下文（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -124,3 +127,6 @@ nav:
       - "10. Context Management":
           - "Context Management Overview": sections/10-context-management/index.md
           - "Advanced: How Pi Compacts Context (Optional)": sections/10-context-management/advanced-pi-context-compaction.md
+      - "11. Memory":
+          - "Memory Overview": sections/11-memory/index.md
+          - "Advanced: How a Pi Memory Extension Connects Memory to Context (Optional)": sections/11-memory/advanced-pi-memory-context-flow.md
