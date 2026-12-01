@@ -64,6 +64,8 @@ plugins:
             "Advanced: Following One Pi Tool Call (Optional)": "進階：跟著 Pi 的一次工具呼叫走（選讀）"
             "Advanced: How Pi Handles Tool Call Batches (Optional)": "進階：Pi 如何處理多個工具呼叫（選讀）"
             "08. Permissions and Guardrails": "08. 權限與防護"
+            "Permissions and Guardrails Overview": "權限與防護概要"
+            "Advanced: Pi's Permission Gate and Its Limits (Optional)": "進階：Pi 的權限閘門及其限制（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -105,4 +107,6 @@ nav:
           - "Tool Use Overview": sections/07-tool-use/index.md
           - "Advanced: Following One Pi Tool Call (Optional)": sections/07-tool-use/advanced-pi-1-tool-call.md
           - "Advanced: How Pi Handles Tool Call Batches (Optional)": sections/07-tool-use/advanced-pi-2-tool-call-batches.md
-      - "08. Permissions and Guardrails": sections/08-permissions-and-guardrails/index.md
+      - "08. Permissions and Guardrails":
+          - "Permissions and Guardrails Overview": sections/08-permissions-and-guardrails/index.md
+          - "Advanced: Pi's Permission Gate and Its Limits (Optional)": sections/08-permissions-and-guardrails/advanced-pi-permission-gate.md
