@@ -32,12 +32,16 @@ or unpublished optional reading must never block a later required chapter.
 | --- | --- | --- | --- |
 | 6. Agent Loop | Advanced: Dissecting Pi's Agent Loop (Optional) | `sections/06-agent-loop/advanced-pi-1-loop-boundary.md` | Read the `runLoop` implementation in Pi `v1.7.0`: how it requests a response, recognizes tool calls, returns results to context, and decides whether another turn is needed. Keep tool execution internals opaque. |
 | 6. Agent Loop | Agent Loop: Pi (2) — Streaming and Continuation Around the Loop (Optional) | `sections/06-agent-loop/advanced-pi-2-one-run.md` | A deeper follow-up on streamed events, abort handling, steering and follow-up messages, and continuation hooks surrounding the core cycle; leave tool design to Chapter 7. |
+| 7. Tool Use | Advanced: Following One Pi Tool Call (Optional) | `sections/07-tool-use/advanced-pi-1-tool-call.md` | Trace one Pi `v1.7.0` tool call from name lookup and argument validation through execution and result/error construction. Keep batches and permission policy out of scope. |
+| 7. Tool Use | Advanced: How Pi Handles Tool Call Batches (Optional) | `sections/07-tool-use/advanced-pi-2-tool-call-batches.md` | Trace Pi `v1.7.0` batch policy selection, sequential preflight, sequential or concurrent execution, ordering of returned tool-result messages, and the per-tool sequential override. Leave detailed event streaming to Pi (2). |
 
 Each Pi reading must use a release tag or commit permalink and record the date
 checked. Do not cite the moving `main` branch as the lasting source. Pi (1)
 walks through the core `runLoop`; Pi (2) covers streaming and continuation
-behavior that would overload that first reading. Keep tool execution internals,
-tool schemas, and tool design for Chapter 7. Pi is a case study, not a
-definition of all agents. When published, provide a matching Traditional
+behavior that would overload that first reading. Chapter 7's first Pi
+companion follows one tool call through lookup, validation, execution, and
+result handling; the second traces batch execution and result ordering. Keep
+permission policy out of scope. Pi is a case study,
+not a definition of all agents. When published, provide a matching Traditional
 Chinese page using the same stable slug and nest each optional page under its
 parent chapter in MkDocs navigation.

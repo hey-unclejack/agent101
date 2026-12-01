@@ -60,6 +60,9 @@ plugins:
             "Advanced: Dissecting Pi's Agent Loop (Optional)": "進階：拆解 Pi 的 Agent Loop（選讀）"
             "Agent Loop: Pi (2) — Streaming and Continuation Around the Loop (Optional)": "Agent Loop：Pi（2）— 循環周邊的串流與延續機制（選讀）"
             "07. Tool Use": "07. 工具使用"
+            "Tool Use Overview": "工具使用概要"
+            "Advanced: Following One Pi Tool Call (Optional)": "進階：跟著 Pi 的一次工具呼叫走（選讀）"
+            "Advanced: How Pi Handles Tool Call Batches (Optional)": "進階：Pi 如何處理多個工具呼叫（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -97,4 +100,7 @@ nav:
       - "06. Agent Loop":
           - "Agent Loop Overview": sections/06-agent-loop/index.md
           - "Advanced: Dissecting Pi's Agent Loop (Optional)": sections/06-agent-loop/advanced-pi-1-loop-boundary.md
-      - "07. Tool Use": sections/07-tool-use/index.md
+      - "07. Tool Use":
+          - "Tool Use Overview": sections/07-tool-use/index.md
+          - "Advanced: Following One Pi Tool Call (Optional)": sections/07-tool-use/advanced-pi-1-tool-call.md
+          - "Advanced: How Pi Handles Tool Call Batches (Optional)": sections/07-tool-use/advanced-pi-2-tool-call-batches.md
