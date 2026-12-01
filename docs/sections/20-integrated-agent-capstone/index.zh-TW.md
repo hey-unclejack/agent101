@@ -63,28 +63,50 @@ Skills 和 MCP 也是同樣的道理。如果助手需要在多種任務中重�
 回覆後才開始：讀者選擇顯示過的 ID，程式驗證後，再透過另一個確認步驟才寫入。
 模型無法略過這個寫入關卡。
 
+<div class="agent101-flow-comparison" markdown="1">
+
+<div class="agent101-flow-panel" markdown="1">
+
+#### 搜尋循環
+
 ```mermaid
 flowchart TD
-    %% visual-id: capstone-job-search-approval
-    accTitle: 從求職請求到選擇性儲存候選職缺的流程
-    accDescr: 讀者輸入搜尋請求。第一次模型請求時，應用程式要求使用唯一可用的工具 search_jobs。程式驗證參數並搜尋本機範例資料，再把結果傳回模型。每次後續請求中，模型可以再次要求搜尋，也可以回傳最終答案。應用程式顯示實際搜尋結果中的 ID。讀者可以略過儲存、輸入無效 ID（程式拒絕且不寫入），或選擇顯示過的 ID。選擇有效 ID 後，應用程式會詢問是否確認。回答否會結束流程且不變更候選清單；回答是才會在本機寫入該 ID。
+    %% visual-id: capstone-job-search-loop
+    accTitle: 求職請求的 Agent 搜尋循環
+    accDescr: 讀者輸入求職條件。第一次模型請求必須使用唯一可用的工具。應用程式檢查搜尋參數、讀取符合條件的本機範例職缺，再把結果傳回模型。模型可以再次要求搜尋，也可以回傳最終答案。
     Start([讀者輸入求職條件]) --> Ask[第一次模型請求必須搜尋]
     Ask --> Validate[驗證搜尋參數]
-    Validate --> LocalSearch[搜尋本機範例資料]
-    LocalSearch --> ReturnResults[把資料回傳模型]
-    ReturnResults --> FollowUp{後續請求是否要再搜尋？}
-    FollowUp -- 是 --> Validate
-    FollowUp -- 否 --> FinalAnswer[顯示最終答案]
-    FinalAnswer --> Choose{讀者是否輸入要儲存的 ID？}
-    Choose -- 否，略過 --> Done([候選清單不變])
-    Choose -- 是 --> ValidID{ID 是否在搜尋結果中？}
-    ValidID -- 否 --> Reject[拒絕 ID，不寫入]
-    Reject --> Done
-    ValidID -- 是 --> Approve{讀者是否確認儲存？}
-    Approve -- 否 --> Done
-    Approve -- 是 --> Write[把 ID 加入本機候選清單]
+    Validate --> Search[搜尋本機範例資料]
+    Search --> Return[把資料回傳模型]
+    Return --> More{後續請求是否要再搜尋？}
+    More -- 是 --> Validate
+    More -- 否 --> Answer([顯示最終答案])
+```
+
+</div>
+
+<div class="agent101-flow-panel" markdown="1">
+
+#### 讀者選擇是否儲存
+
+```mermaid
+flowchart TD
+    %% visual-id: capstone-shortlist-approval
+    accTitle: Agent 回答後由讀者決定是否儲存候選職缺
+    accDescr: 顯示最終答案後，讀者可以略過儲存、輸入未出現在搜尋結果中的 ID 並被程式拒絕，或選擇搜尋結果中的 ID。應用程式會在寫入前詢問是否確認。讀者拒絕時資料不變；只有 ID 有效且讀者明確同意，程式才會寫入本機候選清單。
+    Answer([顯示最終答案]) --> Choose{讀者是否輸入要儲存的 ID？}
+    Choose -- 否，略過 --> Skip([候選清單不變])
+    Choose -- 是 --> Valid{ID 是否在搜尋結果中？}
+    Valid -- 否 --> Reject([拒絕 ID；不寫入])
+    Valid -- 是 --> Confirm{讀者是否確認儲存？}
+    Confirm -- 否 --> Skip
+    Confirm -- 是 --> Write[把 ID 加入本機候選清單]
     Write --> Saved([候選清單已更新])
 ```
+
+</div>
+
+</div>
 
 回傳箭頭就是 Agent Loop（Agent 循環）：搜尋結果回來後，模型可以再要求搜尋，
 也可以產生答案。

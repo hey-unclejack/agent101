@@ -78,28 +78,50 @@ records. The second begins after the Agent has returned: the reader selects a
 displayed ID, the program validates it, and a separate confirmation gates the
 write. The model cannot skip ahead to that write.
 
+<div class="agent101-flow-comparison" markdown="1">
+
+<div class="agent101-flow-panel" markdown="1">
+
+#### The search loop
+
 ```mermaid
 flowchart TD
-    %% visual-id: capstone-job-search-approval
-    accTitle: Job-search capstone from request to optional shortlist save
-    accDescr: The reader enters a search request. On the first model request, the application requires its only available tool, search_jobs. It validates the arguments and searches the local sample, then returns the results to the model. On each follow-up request, the model can ask for another search or return its final answer. The application shows the IDs actually returned. The reader may skip saving, enter an invalid ID that is rejected with no write, or choose a displayed ID. For a displayed ID, the application asks for confirmation. A no answer ends without changing the shortlist; a yes answer writes that ID locally.
+    %% visual-id: capstone-job-search-loop
+    accTitle: Agent search loop for the job request
+    accDescr: The reader enters a job request. The first model request must use the only available tool. The application checks the search arguments, reads matching local sample records, and returns them to the model. The model can ask for another search or return a final answer.
     Start([Reader enters job request]) --> Ask[Require search on first model request]
     Ask --> Validate[Validate search arguments]
-    Validate --> LocalSearch[Search local sample records]
-    LocalSearch --> ReturnResults[Return records to model]
-    ReturnResults --> FollowUp{Does the follow-up request another search?}
-    FollowUp -- Yes --> Validate
-    FollowUp -- No --> FinalAnswer[Show final answer]
-    FinalAnswer --> Choose{Does the reader enter an ID to save?}
-    Choose -- No, skip --> Done([Shortlist unchanged])
-    Choose -- Yes --> ValidID{Is the ID in the returned results?}
-    ValidID -- No --> Reject[Reject ID and do not write]
-    Reject --> Done
-    ValidID -- Yes --> Approve{Does the reader confirm the save?}
-    Approve -- No --> Done
-    Approve -- Yes --> Write[Add ID to local shortlist]
+    Validate --> Search[Search local sample records]
+    Search --> Return[Return records to model]
+    Return --> More{Does the follow-up request another search?}
+    More -- Yes --> Validate
+    More -- No --> Answer([Show final answer])
+```
+
+</div>
+
+<div class="agent101-flow-panel" markdown="1">
+
+#### The optional save
+
+```mermaid
+flowchart TD
+    %% visual-id: capstone-shortlist-approval
+    accTitle: Reader-controlled shortlist save after the Agent answers
+    accDescr: After the final answer, the reader may skip saving, enter an ID that was not returned and be rejected, or choose a returned ID. The application asks for confirmation before writing. A declined confirmation makes no change; only a valid ID and a clear yes reach the local shortlist write.
+    Answer([Final answer shown]) --> Choose{Does the reader enter an ID to save?}
+    Choose -- No, skip --> Skip([Shortlist unchanged])
+    Choose -- Yes --> Valid{Is the ID in the returned results?}
+    Valid -- No --> Reject([Reject ID; do not write])
+    Valid -- Yes --> Confirm{Does the reader confirm the save?}
+    Confirm -- No --> Skip
+    Confirm -- Yes --> Write[Add ID to local shortlist]
     Write --> Saved([Shortlist updated])
 ```
+
+</div>
+
+</div>
 
 The return arrow is the Agent loop: after each search result comes back, the
 model can request another search or produce its answer. The first search is
