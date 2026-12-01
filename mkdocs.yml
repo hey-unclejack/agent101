@@ -70,6 +70,9 @@ plugins:
             "Planning and Task Decomposition Overview": "規劃與任務拆解概要"
             "Advanced: Inside a TodoWrite Implementation (Optional)": "進階：拆解 TodoWrite 的實作（選讀）"
             "Advanced: How Pi Keeps a To-Do List in Session History (Optional)": "進階：Pi 如何把待辦清單保存在 Session History（選讀）"
+            "10. Context Management": "10. 上下文管理"
+            "Context Management Overview": "上下文管理概要"
+            "Advanced: How Pi Compacts Context (Optional)": "進階：Pi 如何壓縮上下文（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -118,3 +121,6 @@ nav:
           - "Planning and Task Decomposition Overview": sections/09-planning-and-task-decomposition/index.md
           - "Advanced: Inside a TodoWrite Implementation (Optional)": sections/09-planning-and-task-decomposition/advanced-todowrite-implementation.md
           - "Advanced: How Pi Keeps a To-Do List in Session History (Optional)": sections/09-planning-and-task-decomposition/advanced-pi-todo-session-state.md
+      - "10. Context Management":
+          - "Context Management Overview": sections/10-context-management/index.md
+          - "Advanced: How Pi Compacts Context (Optional)": sections/10-context-management/advanced-pi-context-compaction.md
