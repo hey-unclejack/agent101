@@ -75,7 +75,7 @@ flowchart TD
     ReturnResults --> FollowUp{後續請求是否要再搜尋？}
     FollowUp -- 是 --> Validate
     FollowUp -- 否 --> FinalAnswer[顯示最終答案]
-    FinalAnswer --> Choose{讀者是否輸入顯示過的 ID？}
+    FinalAnswer --> Choose{讀者是否輸入要儲存的 ID？}
     Choose -- 否，略過 --> Done([候選清單不變])
     Choose -- 是 --> ValidID{ID 是否在搜尋結果中？}
     ValidID -- 否 --> Reject[拒絕 ID，不寫入]

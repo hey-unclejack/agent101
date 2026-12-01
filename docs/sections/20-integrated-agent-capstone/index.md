@@ -90,7 +90,7 @@ flowchart TD
     ReturnResults --> FollowUp{Does the follow-up request another search?}
     FollowUp -- Yes --> Validate
     FollowUp -- No --> FinalAnswer[Show final answer]
-    FinalAnswer --> Choose{Does the reader enter a displayed ID?}
+    FinalAnswer --> Choose{Does the reader enter an ID to save?}
     Choose -- No, skip --> Done([Shortlist unchanged])
     Choose -- Yes --> ValidID{Is the ID in the returned results?}
     ValidID -- No --> Reject[Reject ID and do not write]
