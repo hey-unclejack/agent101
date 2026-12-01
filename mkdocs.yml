@@ -66,6 +66,10 @@ plugins:
             "08. Permissions and Guardrails": "08. 權限與防護"
             "Permissions and Guardrails Overview": "權限與防護概要"
             "Advanced: Pi's Permission Gate and Its Limits (Optional)": "進階：Pi 的權限閘門及其限制（選讀）"
+            "09. Planning and Task Decomposition": "09. 規劃與任務拆解"
+            "Planning and Task Decomposition Overview": "規劃與任務拆解概要"
+            "Advanced: Inside a TodoWrite Implementation (Optional)": "進階：拆解 TodoWrite 的實作（選讀）"
+            "Advanced: How Pi Keeps a To-Do List in Session History (Optional)": "進階：Pi 如何把待辦清單保存在 Session History（選讀）"
 markdown_extensions:
   - admonition
   - attr_list
@@ -110,3 +114,7 @@ nav:
       - "08. Permissions and Guardrails":
           - "Permissions and Guardrails Overview": sections/08-permissions-and-guardrails/index.md
           - "Advanced: Pi's Permission Gate and Its Limits (Optional)": sections/08-permissions-and-guardrails/advanced-pi-permission-gate.md
+      - "09. Planning and Task Decomposition":
+          - "Planning and Task Decomposition Overview": sections/09-planning-and-task-decomposition/index.md
+          - "Advanced: Inside a TodoWrite Implementation (Optional)": sections/09-planning-and-task-decomposition/advanced-todowrite-implementation.md
+          - "Advanced: How Pi Keeps a To-Do List in Session History (Optional)": sections/09-planning-and-task-decomposition/advanced-pi-todo-session-state.md

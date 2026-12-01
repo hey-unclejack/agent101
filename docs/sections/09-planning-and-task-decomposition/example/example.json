@@ -1,0 +1,19 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Observe an application accept and render a plan update through a named planning tool",
+    "Distinguish planning-state updates from the action handler that retrieves a saved job"
+  ],
+  "checks": [
+    {
+      "name": "demo output",
+      "command": ["python3", "todo_write.py"],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "unit tests",
+      "command": ["python3", "-m", "unittest", "-v"],
+      "timeout_seconds": 20
+    }
+  ]
+}
