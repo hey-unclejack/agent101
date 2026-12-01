@@ -1,0 +1,186 @@
+# 20. Integrated Agent Capstone
+
+*Uncle Jack's Agent Notes · Sources checked 2026-12-02 · About 8 minutes*
+
+**A good capstone does not use every pattern in the course. It gives each job
+to the part of the system that can handle it safely.** I use one familiar task
+to see how those choices fit together.
+
+<!-- lesson-layer: plain -->
+
+## One useful job, with a clear stopping point
+
+Northstar Books wants a small assistant to help someone look for part-time work
+in Taipei. One listing names its schedule. Another does not. The assistant can
+search the listings and explain what they say, but it should not invent the
+missing detail or apply for a job on the reader's behalf.
+
+That boundary gives me a better starting point than “add an Agent.” I ask what
+the reader needs, which information is available, and which decision should
+stay with the person looking for work.
+
+For this capstone, the model can choose how to search and summarize the records
+it receives. A small application connects it to one search tool that reads a
+local sample catalog. The model never gets a tool that writes or contacts an
+employer. After the search, the application shows the returned listing IDs. The
+reader chooses an ID, and the application asks once more before adding it to a
+local shortlist.
+
+That final step is deliberately ordinary. If the reader presses Enter or says
+no, nothing is saved. If they choose an ID that was not in the displayed
+results, the application rejects it. Only a known listing and a clear yes can
+change the shortlist.
+
+## A small design is a real design choice
+
+I could add memory, multiple agents, or a connection to a job-board service.
+Each would introduce another moving part without helping this narrow request.
+The search can use local sample records, the user only needs this one result,
+and there is no need to ask another Agent to do a separate piece of work.
+
+The same reasoning applies to Skills and MCP. Reusable instructions would help
+if the assistant needed a repeated procedure across tasks. An MCP connection
+would help if it needed to reach a separate service. Neither is required to
+search three local examples. Chapter 19 already covers what changes when a
+prototype becomes a deployed service; this capstone stays on one computer.
+
+The useful integration is smaller: one model loop, one read-only tool, one
+application-owned check before a local write, and tests for both the allowed
+and rejected paths. The goal is not to show off a collection of components. It
+is to make the system's boundaries easy to explain.
+
+## What the reader still controls
+
+There is a difference between a model suggesting a next step and the program
+being allowed to perform it. Here the model can ask the application to search.
+The program performs that search because it has registered the tool. The model
+cannot ask the program to save a listing. The reader must choose a result and
+confirm the local change.
+
+This is useful when a system can prepare information but should leave a
+meaningful decision with a person. It is only a small local demonstration: the
+terminal prompt is not a secure approval system for a team or a public service.
+The listings are fictional and do not come from a real job board. An answer
+from a live model can still be wrong, so the reader should compare it with the
+displayed record before relying on it.
+
+The course's reusable lesson is simple: start with the user's goal, give the
+model only the capability it needs, keep validation and side effects in the
+application, and test the boundary. Everything else can wait until the task
+gives you a reason to add it.
+
+<!-- lesson-layer: advanced -->
+
+## Follow the boundary through the program
+
+The application has two paths. The first lets the Agent read matching local
+records. The second begins after the Agent has returned: the reader selects a
+displayed ID, the program validates it, and a separate confirmation gates the
+write. The model cannot skip ahead to that write.
+
+```mermaid
+flowchart TD
+    %% visual-id: capstone-job-search-approval
+    accTitle: Job-search capstone from request to optional shortlist save
+    accDescr: The reader enters a search request. On the first model request, the application requires its only available tool, search_jobs. It validates the arguments and searches the local sample, then returns the results to the model. On each follow-up request, the model can ask for another search or return its final answer. The application shows the IDs actually returned. The reader may skip saving, enter an invalid ID that is rejected with no write, or choose a displayed ID. For a displayed ID, the application asks for confirmation. A no answer ends without changing the shortlist; a yes answer writes that ID locally.
+    Start([Reader enters job request]) --> Ask[Require search on first model request]
+    Ask --> Validate[Validate search arguments]
+    Validate --> LocalSearch[Search local sample records]
+    LocalSearch --> ReturnResults[Return records to model]
+    ReturnResults --> FollowUp{Does the follow-up request another search?}
+    FollowUp -- Yes --> Validate
+    FollowUp -- No --> FinalAnswer[Show final answer]
+    FinalAnswer --> Choose{Does the reader enter a displayed ID?}
+    Choose -- No, skip --> Done([Shortlist unchanged])
+    Choose -- Yes --> ValidID{Is the ID in the returned results?}
+    ValidID -- No --> Reject[Reject ID and do not write]
+    Reject --> Done
+    ValidID -- Yes --> Approve{Does the reader confirm the save?}
+    Approve -- No --> Done
+    Approve -- Yes --> Write[Add ID to local shortlist]
+    Write --> Saved([Shortlist updated])
+```
+
+The return arrow is the Agent loop: after each search result comes back, the
+model can request another search or produce its answer. The first search is
+required because the program sets `tool_choice` to `required` while only
+`search_jobs` is available. The two later decisions belong to the reader and
+application. They are not the model making an unchecked write.
+
+## Build it in small pieces
+
+The runnable version continues the local job-search example from Chapter 6. It
+uses a real OpenAI Responses API request, but keeps its data and the optional
+shortlist file on the same computer. The model receives one strict function
+schema, a description of the permitted inputs; the program handles the lookup.
+That split is the same tool boundary
+described in the [OpenAI tools guide](https://developers.openai.com/api/docs/guides/tools).
+
+First, the application defines what data exists and what search request it
+will accept. The schedule may be absent, so the local record keeps that value
+as `None` instead of filling it in.
+
+```python
+--8<-- "sections/20-integrated-agent-capstone/example/capstone.py:catalog-and-tool"
+```
+
+Notice the model has no `save_shortlist` tool. Once it returns an answer, the
+application asks the reader to select a result. The function below checks that
+the ID really appeared in the search and asks for confirmation before opening
+the local file for writing.
+
+```python
+--8<-- "sections/20-integrated-agent-capstone/example/capstone.py:approval-gate"
+```
+
+The loop itself does not know what a job listing is. It receives a model
+request, passes the registered search call to the application, sends the
+result back, and stops at a final answer or a small request limit. The
+provider adapter, a small function that translates between the loop's internal
+format and the provider API format, connects those steps to the Responses API.
+
+```python
+--8<-- "sections/20-integrated-agent-capstone/example/capstone.py:agent-loop"
+```
+
+The complete program connects the search, loop, and post-run approval prompt.
+The full source and the instructions to run it are in the
+[example directory](example/README.md). The code shown below is the same
+canonical file, included here so the pieces can be followed as one program.
+
+??? note "Complete runnable program"
+
+    ```python
+    --8<-- "sections/20-integrated-agent-capstone/example/capstone.py:complete-program"
+    ```
+
+## What do the checks prove?
+
+The tests use prepared model turns, so they run without an API key or network.
+They check that a search result returns to the next model turn; that the
+application rejects unknown tools, extra search arguments, and IDs that were
+not shown; and that declining approval leaves the shortlist unchanged. The
+approval test writes to a temporary directory.
+
+Those tests establish the behavior of the application code under the cases
+they cover. They do not establish that a live model will always pick the right
+search, summarize every listing accurately, or find actual current openings.
+For that, I would add representative live-model cases and inspect a trace when
+a run surprises me. OpenAI's current guidance similarly separates repeatable
+checks of answers and actions from traces used to investigate individual runs
+([Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals)).
+This capstone keeps its verification local rather than adding a production
+trace recorder.
+
+The [example README](example/README.md) lists the Python version, setup,
+environment variable, commands, expected behavior, and limitations. A live
+request can incur API charges. The catalog remains fictional even when the
+model call is real.
+
+## References
+
+- OpenAI, [Agents SDK Quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart), checked 2026-12-02.
+- OpenAI, [Using tools](https://developers.openai.com/api/docs/guides/tools), checked 2026-12-02.
+- OpenAI, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals), checked 2026-12-02.
+- OpenAI, [Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals), checked 2026-12-02.
+- OpenAI, [GPT-5.4 mini model](https://developers.openai.com/api/docs/models/gpt-5.4-mini), checked 2026-12-02.

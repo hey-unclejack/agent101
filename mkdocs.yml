@@ -71,6 +71,7 @@ plugins:
             "17. MCP and External Capabilities": "17. MCP 與外部能力"
             "18. Evaluation and Observability": "18. 評估與可觀測性"
             "19. Deployment and Operations": "19. 部署與營運"
+            "20. Integrated Agent Capstone": "20. 整合 Agent 專題"
             "06. (Optional) Dissecting Pi's Agent Loop": "06.（選讀）拆解 Pi 的 Agent Loop"
             "07. (Optional) Following One Pi Tool Call": "07.（選讀）跟著 Pi 的一次工具呼叫"
             "07. (Optional) How Pi Handles Tool Call Batches": "07.（選讀）Pi 如何處理多個工具呼叫"
@@ -149,3 +150,4 @@ nav:
       - "18. (Optional) How Pi Makes Agent Runs Inspectable": sections/18-evaluation-and-observability/advanced-pi-run-events.md
       - "19. Deployment and Operations": sections/19-deployment-and-operations/index.md
       - "19. (Optional) How Pi Prepares and Verifies a Release": sections/19-deployment-and-operations/advanced-pi-release-process.md
+      - "20. Integrated Agent Capstone": sections/20-integrated-agent-capstone/index.md

@@ -1,0 +1,15 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Connect one model loop to a bounded read-only tool",
+    "Require deterministic validation and explicit user confirmation before a local write",
+    "Verify the application boundary with tests that do not call a model"
+  ],
+  "checks": [
+    {
+      "name": "standard-library unit tests",
+      "command": ["python3", "-m", "unittest", "-v"],
+      "timeout_seconds": 30
+    }
+  ]
+}
