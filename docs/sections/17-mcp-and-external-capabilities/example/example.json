@@ -1,0 +1,13 @@
+{
+  "runtime": "Python 3.11+",
+  "learning_objectives": [
+    "Observe an MCP client listing and calling a tool exposed by a separate local server process"
+  ],
+  "checks": [
+    {
+      "name": "local MCP client-server exchange",
+      "command": ["python", "mcp_job_demo.py"],
+      "timeout_seconds": 30
+    }
+  ]
+}

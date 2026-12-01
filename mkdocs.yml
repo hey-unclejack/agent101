@@ -30,6 +30,8 @@ theme:
         name: Switch to light mode
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/mermaid-init.mjs
 plugins:
   - search:
       lang:
@@ -64,6 +66,11 @@ plugins:
             "12. Skills and On-Demand Knowledge": "12. Skills 與按需知識"
             "13. Human-in-the-Loop": "13. Human-in-the-Loop"
             "14. Subagents": "14. Subagents"
+            "15. Task Systems and Background Work": "15. 任務系統與背景工作"
+            "16. Multi-Agent Systems": "16. Multi-Agent 系統"
+            "17. MCP and External Capabilities": "17. MCP 與外部能力"
+            "18. Evaluation and Observability": "18. 評估與可觀測性"
+            "19. Deployment and Operations": "19. 部署與營運"
             "06. (Optional) Dissecting Pi's Agent Loop": "06.（選讀）拆解 Pi 的 Agent Loop"
             "07. (Optional) Following One Pi Tool Call": "07.（選讀）跟著 Pi 的一次工具呼叫"
             "07. (Optional) How Pi Handles Tool Call Batches": "07.（選讀）Pi 如何處理多個工具呼叫"
@@ -74,6 +81,11 @@ plugins:
             "11. (Optional) How a Pi Memory Extension Connects Memory to Context": "11.（選讀）Pi 的記憶擴充如何把記憶帶進上下文"
             "12. (Optional) How Pi Loads Skills on Demand": "12.（選讀）Pi 如何按需載入 Skills"
             "14. (Optional) How Pi's Subagent Extension Delegates Work": "14.（選讀）Pi 的 Subagent 擴充如何委派工作"
+            "15. (Optional) How Pi Durable Resumes a Task": "15.（選讀）Pi Durable 如何恢復一項任務"
+            "16. (Optional) How Pi Coordinates Subagent Tasks": "16.（選讀）Pi 如何協調 Subagent 任務"
+            "17. (Optional) How Pi Connects MCP Tools to Its Agent": "17.（選讀）Pi 如何把 MCP 工具接進 Agent"
+            "18. (Optional) How Pi Makes Agent Runs Inspectable": "18.（選讀）Pi 如何讓 Agent 執行過程可供檢視"
+            "19. (Optional) How Pi Prepares and Verifies a Release": "19.（選讀）Pi 如何準備並驗證一次 Release"
 markdown_extensions:
   - admonition
   - attr_list
@@ -88,7 +100,7 @@ markdown_extensions:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+          format: !!python/name:pymdownx.superfences.fence_div_format
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -127,3 +139,13 @@ nav:
       - "13. Human-in-the-Loop": sections/13-human-in-the-loop/index.md
       - "14. Subagents": sections/14-subagents/index.md
       - "14. (Optional) How Pi's Subagent Extension Delegates Work": sections/14-subagents/advanced-pi-subagent-extension.md
+      - "15. Task Systems and Background Work": sections/15-task-systems-and-background-work/index.md
+      - "15. (Optional) How Pi Durable Resumes a Task": sections/15-task-systems-and-background-work/advanced-pi-durable-task-resume.md
+      - "16. Multi-Agent Systems": sections/16-multi-agent-systems/index.md
+      - "16. (Optional) How Pi Coordinates Subagent Tasks": sections/16-multi-agent-systems/advanced-pi-subagent-coordination.md
+      - "17. MCP and External Capabilities": sections/17-mcp-and-external-capabilities/index.md
+      - "17. (Optional) How Pi Connects MCP Tools to Its Agent": sections/17-mcp-and-external-capabilities/advanced-pi-mcp-tool-bridge.md
+      - "18. Evaluation and Observability": sections/18-evaluation-and-observability/index.md
+      - "18. (Optional) How Pi Makes Agent Runs Inspectable": sections/18-evaluation-and-observability/advanced-pi-run-events.md
+      - "19. Deployment and Operations": sections/19-deployment-and-operations/index.md
+      - "19. (Optional) How Pi Prepares and Verifies a Release": sections/19-deployment-and-operations/advanced-pi-release-process.md
