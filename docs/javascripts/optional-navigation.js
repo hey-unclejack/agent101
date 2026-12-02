@@ -14,6 +14,7 @@
     const name = document.createElement("span");
     name.className = "agent-notes-optional-title";
     name.textContent = match[3];
+    item.classList.add("agent-notes-optional-link");
     title.classList.add("agent-notes-optional");
     title.replaceChildren(badge, document.createTextNode(" "), name);
   }

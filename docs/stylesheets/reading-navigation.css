@@ -10,8 +10,11 @@
   gap: 0.4em;
 }
 
+.md-nav--primary .md-nav__link.agent-notes-optional-link {
+  margin-inline-start: 1.2rem;
+}
+
 .md-nav--primary .md-nav__link .agent-notes-optional {
-  padding-inline-start: 0.65rem;
   white-space: normal;
 }
 
