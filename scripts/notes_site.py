@@ -5,8 +5,8 @@ import re
 
 from mkdocs.plugins import event_priority
 
-REQUIRED_PAGE = re.compile(r"^sections/\d{2}-[^/]+/$")
-OPTIONAL_PAGE = re.compile(r"^sections/\d{2}-[^/]+/advanced-[^/]+/$")
+REQUIRED_PAGE = re.compile(r"^agent-notes/\d{2}-[^/]+/$")
+OPTIONAL_PAGE = re.compile(r"^agent-notes/\d{2}-[^/]+/advanced-[^/]+/$")
 LOCALIZED_ROOT = "zh-TW/"
 
 

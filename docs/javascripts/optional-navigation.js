@@ -1,5 +1,5 @@
 (() => {
-  const companionPath = /\/sections\/\d{2}-[^/]+\/advanced-[^/]+\/$/;
+  const companionPath = /\/agent-notes\/\d{2}-[^/]+\/advanced-[^/]+\/$/;
   const label = /^\d{2}\.\s*(?:\((Optional)\)|（(選讀)）)\s*(.+)$/;
 
   function showBadge(item) {

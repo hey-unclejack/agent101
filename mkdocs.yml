@@ -4,6 +4,9 @@ site_url: https://hey-unclejack.github.io/agent101/
 repo_url: https://github.com/hey-unclejack/agent101
 repo_name: hey-unclejack/agent101
 edit_uri: edit/main/docs/
+exclude_docs: |
+  **/__pycache__/
+  **/*.pyc
 theme:
   name: material
   custom_dir: overrides
@@ -37,6 +40,7 @@ extra_javascript:
   - javascripts/optional-navigation.js
 hooks:
   - scripts/notes_site.py
+  - scripts/legacy_notes_urls.py
 plugins:
   - search:
       lang:
@@ -121,38 +125,38 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Agent Notes:
-      - "01. What Is an Agent?": sections/01-what-is-an-agent/index.md
-      - "02. LLM vs Agent": sections/02-llm-vs-agent/index.md
-      - "03. Agent vs Workflow": sections/03-agent-vs-workflow/index.md
-      - "04. Agent Architecture: Model and Harness": sections/04-agent-architecture-model-and-harness/index.md
-      - "05. Making a Model Call": sections/05-making-a-model-call/index.md
-      - "06. Agent Loop": sections/06-agent-loop/index.md
-      - "06. (Optional) Dissecting Pi's Agent Loop": sections/06-agent-loop/advanced-pi-1-loop-boundary.md
-      - "07. Tool Use": sections/07-tool-use/index.md
-      - "07. (Optional) Following One Pi Tool Call": sections/07-tool-use/advanced-pi-1-tool-call.md
-      - "07. (Optional) How Pi Handles Tool Call Batches": sections/07-tool-use/advanced-pi-2-tool-call-batches.md
-      - "08. Permissions and Guardrails": sections/08-permissions-and-guardrails/index.md
-      - "08. (Optional) Pi's Permission Gate and Its Limits": sections/08-permissions-and-guardrails/advanced-pi-permission-gate.md
-      - "09. Planning and Task Decomposition": sections/09-planning-and-task-decomposition/index.md
-      - "09. (Optional) Inside a TodoWrite Implementation": sections/09-planning-and-task-decomposition/advanced-todowrite-implementation.md
-      - "09. (Optional) How Pi Keeps a To-Do List in Session History": sections/09-planning-and-task-decomposition/advanced-pi-todo-session-state.md
-      - "10. Context Management": sections/10-context-management/index.md
-      - "10. (Optional) How Pi Compacts Context": sections/10-context-management/advanced-pi-context-compaction.md
-      - "11. Memory": sections/11-memory/index.md
-      - "11. (Optional) How a Pi Memory Extension Connects Memory to Context": sections/11-memory/advanced-pi-memory-context-flow.md
-      - "12. Skills and On-Demand Knowledge": sections/12-skills-and-on-demand-knowledge/index.md
-      - "12. (Optional) How Pi Loads Skills on Demand": sections/12-skills-and-on-demand-knowledge/advanced-pi-skill-loading.md
-      - "13. Human-in-the-Loop": sections/13-human-in-the-loop/index.md
-      - "14. Subagents": sections/14-subagents/index.md
-      - "14. (Optional) How Pi's Subagent Extension Delegates Work": sections/14-subagents/advanced-pi-subagent-extension.md
-      - "15. Task Systems and Background Work": sections/15-task-systems-and-background-work/index.md
-      - "15. (Optional) How Pi Durable Resumes a Task": sections/15-task-systems-and-background-work/advanced-pi-durable-task-resume.md
-      - "16. Multi-Agent Systems": sections/16-multi-agent-systems/index.md
-      - "16. (Optional) How Pi Coordinates Subagent Tasks": sections/16-multi-agent-systems/advanced-pi-subagent-coordination.md
-      - "17. MCP and External Capabilities": sections/17-mcp-and-external-capabilities/index.md
-      - "17. (Optional) How Pi Connects MCP Tools to Its Agent": sections/17-mcp-and-external-capabilities/advanced-pi-mcp-tool-bridge.md
-      - "18. Evaluation and Observability": sections/18-evaluation-and-observability/index.md
-      - "18. (Optional) How Pi Makes Agent Runs Inspectable": sections/18-evaluation-and-observability/advanced-pi-run-events.md
-      - "19. Deployment and Operations": sections/19-deployment-and-operations/index.md
-      - "19. (Optional) How Pi Prepares and Verifies a Release": sections/19-deployment-and-operations/advanced-pi-release-process.md
-      - "20. Integrated Agent Capstone": sections/20-integrated-agent-capstone/index.md
+      - "01. What Is an Agent?": agent-notes/01-what-is-an-agent/index.md
+      - "02. LLM vs Agent": agent-notes/02-llm-vs-agent/index.md
+      - "03. Agent vs Workflow": agent-notes/03-agent-vs-workflow/index.md
+      - "04. Agent Architecture: Model and Harness": agent-notes/04-agent-architecture-model-and-harness/index.md
+      - "05. Making a Model Call": agent-notes/05-making-a-model-call/index.md
+      - "06. Agent Loop": agent-notes/06-agent-loop/index.md
+      - "06. (Optional) Dissecting Pi's Agent Loop": agent-notes/06-agent-loop/advanced-pi-1-loop-boundary.md
+      - "07. Tool Use": agent-notes/07-tool-use/index.md
+      - "07. (Optional) Following One Pi Tool Call": agent-notes/07-tool-use/advanced-pi-1-tool-call.md
+      - "07. (Optional) How Pi Handles Tool Call Batches": agent-notes/07-tool-use/advanced-pi-2-tool-call-batches.md
+      - "08. Permissions and Guardrails": agent-notes/08-permissions-and-guardrails/index.md
+      - "08. (Optional) Pi's Permission Gate and Its Limits": agent-notes/08-permissions-and-guardrails/advanced-pi-permission-gate.md
+      - "09. Planning and Task Decomposition": agent-notes/09-planning-and-task-decomposition/index.md
+      - "09. (Optional) Inside a TodoWrite Implementation": agent-notes/09-planning-and-task-decomposition/advanced-todowrite-implementation.md
+      - "09. (Optional) How Pi Keeps a To-Do List in Session History": agent-notes/09-planning-and-task-decomposition/advanced-pi-todo-session-state.md
+      - "10. Context Management": agent-notes/10-context-management/index.md
+      - "10. (Optional) How Pi Compacts Context": agent-notes/10-context-management/advanced-pi-context-compaction.md
+      - "11. Memory": agent-notes/11-memory/index.md
+      - "11. (Optional) How a Pi Memory Extension Connects Memory to Context": agent-notes/11-memory/advanced-pi-memory-context-flow.md
+      - "12. Skills and On-Demand Knowledge": agent-notes/12-skills-and-on-demand-knowledge/index.md
+      - "12. (Optional) How Pi Loads Skills on Demand": agent-notes/12-skills-and-on-demand-knowledge/advanced-pi-skill-loading.md
+      - "13. Human-in-the-Loop": agent-notes/13-human-in-the-loop/index.md
+      - "14. Subagents": agent-notes/14-subagents/index.md
+      - "14. (Optional) How Pi's Subagent Extension Delegates Work": agent-notes/14-subagents/advanced-pi-subagent-extension.md
+      - "15. Task Systems and Background Work": agent-notes/15-task-systems-and-background-work/index.md
+      - "15. (Optional) How Pi Durable Resumes a Task": agent-notes/15-task-systems-and-background-work/advanced-pi-durable-task-resume.md
+      - "16. Multi-Agent Systems": agent-notes/16-multi-agent-systems/index.md
+      - "16. (Optional) How Pi Coordinates Subagent Tasks": agent-notes/16-multi-agent-systems/advanced-pi-subagent-coordination.md
+      - "17. MCP and External Capabilities": agent-notes/17-mcp-and-external-capabilities/index.md
+      - "17. (Optional) How Pi Connects MCP Tools to Its Agent": agent-notes/17-mcp-and-external-capabilities/advanced-pi-mcp-tool-bridge.md
+      - "18. Evaluation and Observability": agent-notes/18-evaluation-and-observability/index.md
+      - "18. (Optional) How Pi Makes Agent Runs Inspectable": agent-notes/18-evaluation-and-observability/advanced-pi-run-events.md
+      - "19. Deployment and Operations": agent-notes/19-deployment-and-operations/index.md
+      - "19. (Optional) How Pi Prepares and Verifies a Release": agent-notes/19-deployment-and-operations/advanced-pi-release-process.md
+      - "20. Integrated Agent Capstone": agent-notes/20-integrated-agent-capstone/index.md
