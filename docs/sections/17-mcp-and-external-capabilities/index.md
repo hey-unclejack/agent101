@@ -8,7 +8,7 @@ MCP does not give an Agent a new brain. It gives an AI application a shared way 
 
 ## Northstar needs to look outside the chat
 
-Let's return to the Northstar Books job-search assistant from Chapter 12, where I ask it to find roles in Taipei. The listing data lives somewhere else: perhaps in a job board, a company's hiring system, or a service that collects openings.
+In [Chapter 12](../12-skills-and-on-demand-knowledge/index.md), Northstar Books compared a saved listing with my preferences. Now I want the same assistant to find roles in Taipei. The listings might live in a job board, a company's hiring system, or a service that collects openings.
 
 The AI application needs a way to ask that outside service for information and bring the answer back. Without a shared approach, every app and every service can end up needing its own custom connector. A connector is the piece that translates between two systems. Build enough one-off connectors and the same integration work gets repeated.
 
@@ -89,13 +89,11 @@ Then a client starts the server process, asks what tools it offers, calls `searc
 --8<-- "sections/17-mcp-and-external-capabilities/example/mcp_job_demo.py:client-call"
 ```
 
-Here is the complete program assembled from those pieces:
+To try the assembled program, save [`mcp_job_demo.py`](example/mcp_job_demo.py) and [`requirements.txt`](example/requirements.txt) in the same directory. Use Python `3.11` or later, install the pinned `mcp==2.3.0` dependency, then run `python mcp_job_demo.py` from that directory. The client calls the tool directly and prints two fictional Taipei listings. The [setup and verification instructions](example/README.md) show the expected output so you can check the protocol exchange.
 
 ```python
 --8<-- "sections/17-mcp-and-external-capabilities/example/mcp_job_demo.py:complete"
 ```
-
-To run it, use Python `3.11` or later, install `mcp==2.3.0` from the example's `requirements.txt`, then run `python mcp_job_demo.py` from its directory. The expected result is two fictional Taipei listings. No model is involved: the client calls the tool directly. That makes the protocol exchange observable, but it does not show an Agent choosing when the tool is appropriate. The [example README](example/README.md) contains the full setup and verification steps.
 
 This article follows MCP specification revision `2026-07-28`, whose base protocol uses stateless, self-contained requests and per-request capability negotiation. Older tutorials may show a connection handshake and session ID from earlier revisions; those details should not be mistaken for requirements of every MCP version. ([Current specification](https://modelcontextprotocol.io/specification/2026-07-28); [revision release notes](https://blog.modelcontextprotocol.io/posts/2026-07-28/).)
 

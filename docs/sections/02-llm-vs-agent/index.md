@@ -1,65 +1,32 @@
 # LLM vs Agent
 
-*Uncle Jack's Agent Notes · Updated 2026-11-27 · About 7 minutes*
+*Uncle Jack's Agent Notes · Updated 2026-12-02 · About 7 minutes*
 
 <!-- lesson-layer: plain -->
 
-## The answer first
+## The answer depends on what the system can see
 
-An LLM produces an output. An agent carries a job forward.
+Imagine I paste a saved bookstore job into a chat and ask, “Which of my saved jobs lists daytime hours?” The description says what the job involves. It says nothing about hours.
 
-That is the shortest version I keep in my notes. It is useful, but slightly
-too neat, so here is the more careful version:
+A **large language model (LLM)** is a model trained on large amounts of data so it can do things like answer a question or summarize text. One way to understand how it generates an answer is to look at **tokens**, the chunks of text it processes. A token might be a word, part of a word, or punctuation. The model estimates which chunks fit the text it has received. [Google's introduction to large language models](https://developers.google.com/machine-learning/crash-course/llm)
 
-> An LLM is a model that turns the context it receives into an output. An agent
-> is a bounded software system that uses a model, available actions, and
-> observed results to work toward a goal.
+In my first chat, the model can explain that the pasted listing gives no hours. It has enough information to summarize that listing. To compare my other saved jobs, I would need to paste those descriptions too.
 
-The LLM may be the part that interprets the request, drafts an answer, or
-proposes the next action. It still does not inspect a private repository, run a
-command, or change a file merely because its answer says that it did. Those
-things require a surrounding system with access, execution, state, and rules.
+## The same question with permission to search
 
-Google's current introduction describes a language model at its foundation as
-estimating the probability of tokens or token sequences in context. Modern
-LLMs can produce impressively rich outputs, but the model operation and the
-product around it are not the same object.
-[That distinction starts with the definition of the model itself.](https://developers.google.com/machine-learning/crash-course/llm)
+Now imagine a job-search Agent that I have allowed to search my saved listings. It can ask the application to look up the records, then use the results to answer. In this fictional example, it finds a different listing, a customer support role with stated daytime hours. It can point me to that listing and keep the bookstore schedule marked as unknown.
 
-## One request, two very different situations
-
-Suppose I write:
-
-> Find out why this test fails and fix it.
-
-If I send only the error message to an LLM, it may explain the likely cause and
-draft a plausible patch. That can be excellent help. But it has not seen files
-I did not provide. It has not run the failing test. It cannot honestly report
-that the fix passed.
-
-Now give a coding agent explicit access to the repository and a command
-environment. The system can inspect the relevant files, run the test, edit the
-code, observe the next result, and either continue or stop. One current
-coding-agent platform exposes these kinds of capabilities: file editing, command or
-code execution, and artifact production.
-[OpenAI documents one current managed example.](https://developers.openai.com/api/docs/guides/agents-api/overview)
-
-The agent may use an LLM to decide which file to inspect or which edit to try.
-It may even use the same LLM that produced the first answer. What changed was
-not necessarily the model. What changed was the system around it.
+The same LLM could power both chats. What changed was the information and actions available to the system.
 
 <!-- visual-id: llm-agent-comparison -->
-| For the same debugging request | LLM alone | Coding agent with permission |
+| Same question about daytime work | Model with one pasted listing | Agent with access to saved listings |
 |---|---|---|
-| Evidence it can inspect | Only the context supplied in the request | Repository files and command results exposed by the system |
-| What it produces first | An explanation, patch suggestion, or proposed action | A proposed next action that the surrounding software may execute |
-| Who changes the repository | A person or another application | The surrounding agent software, through an allowed tool |
-| How new evidence returns | Someone must send it in another request | Tool results can be returned to the system as observations |
-| Honest deliverable | Advice or a proposed patch | A changed workspace plus inspectable evidence—or a clear failure |
+| Starting evidence | Bookstore description | Bookstore description and a way to search |
+| What the system can do | Answer from the pasted text | Search the saved listings and inspect results |
+| Where new evidence comes from | I can paste another listing | The application sends the search results to the model |
+| An answer the evidence supports | “The bookstore listing gives no hours.” | “The saved support role lists daytime hours. The bookstore hours are unknown.” |
 
-The word *permission* in the heading matters. An agent cannot read or change
-whatever it wants. It can only act through the access and tools its system
-provides.
+If all I want is a summary of one listing, pasting it is enough. I would use the Agent when it saves me the work of finding and comparing records. Its answer still depends on what was saved and what the lookup found.
 
 ## The chat box hides the boundary
 
@@ -89,10 +56,9 @@ because they reveal responsibilities that a label can hide.
 Connecting an LLM to tools does not make its judgment automatically correct.
 It changes what can happen when the judgment is wrong.
 
-An inaccurate explanation may waste my time. An inaccurate agent action may
-edit the wrong file, send the wrong message, spend money, or repeatedly follow
-a bad assumption. Observations can help the system detect and repair mistakes,
-but a feedback loop can also repeat and amplify them.
+An inaccurate explanation may waste my time. An Agent can also search the wrong set of saved jobs or repeat a lookup that
+was already unhelpful. The search result can help it notice and correct the
+mistake, but repeated searches can waste time.
 
 So the useful comparison is not “limited LLM” versus “smart agent.” The agent
 inherits the model's strengths and weaknesses, then adds access, state,
@@ -105,15 +71,13 @@ conditions are part of the product—not optional decorations.
 
 This is the technical boundary I most often see blurred.
 
-An LLM can return a structured tool call such as “run this test.” That output
-describes a requested action. For a client-side tool, the surrounding
-application still has to validate the request, execute the command, collect the
-result, and send that result back for another model call. OpenAI's current
+An LLM can return a structured tool call such as “search my saved jobs for daytime roles.”
+That output describes a requested action. When the application provides the
+tool, it checks the request, performs the lookup, and sends the result back
+for another model call. OpenAI's current
 function-calling documentation specifies this as a multi-step exchange between
 the application and the model.
 [The application, not the model response, executes the function.](https://developers.openai.com/api/docs/guides/function-calling)
-
-<div class="agent101-wide-diagram" markdown="1">
 
 ```mermaid
 sequenceDiagram
@@ -124,26 +88,23 @@ sequenceDiagram
     participant Runtime as Agent runtime
     participant Model as LLM
     participant Tool as Allowed tool
-    User->>Runtime: Fix the failing test
+    User->>Runtime: Find saved jobs with daytime hours
     Runtime->>Model: Task, context, and available actions
-    Model-->>Runtime: Proposed tool call: run the test
+    Model-->>Runtime: Request a saved-job search
     Runtime->>Runtime: Check permission and limits
-    Runtime->>Tool: Execute the allowed command
-    Tool-->>Runtime: Return test output
+    Runtime->>Tool: Search saved listings
+    Tool-->>Runtime: Return a listing with daytime hours
     Runtime->>Model: New observation and updated context
-    Model-->>Runtime: Next action or final answer
-    Runtime-->>User: Outcome and evidence
+    Model-->>Runtime: Final answer
+    Runtime-->>User: Answer and matching listing
 ```
-
-</div>
 
 Some providers host tools on their own infrastructure, so the handoff may be
 hidden behind one API. The responsibility has not disappeared; it has moved
 inside the provider's product boundary.
 
 This also explains why a model can *describe* a successful action that never
-happened. Text about an action is not evidence of execution. A command result,
-changed file, transaction record, or other environmental observation is.
+happened. Text about an action is not evidence of execution. In this case, the saved listing returned by the lookup supplies the evidence.
 
 ## The same model can sit inside different products
 
@@ -197,9 +158,6 @@ My shortest version therefore survives, with one footnote in the margin:
   published 2026-01-15; accessed 2026-11-27.
 - OpenAI API documentation,
   [“Function calling”](https://developers.openai.com/api/docs/guides/function-calling),
-  accessed 2026-11-27.
-- OpenAI API documentation,
-  [“Agents API”](https://developers.openai.com/api/docs/guides/agents-api/overview),
   accessed 2026-11-27.
 - Anthropic,
   [“Scaling Managed Agents: Decoupling the brain from the hands”](https://www.anthropic.com/research/managed-agents),

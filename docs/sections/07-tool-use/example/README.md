@@ -7,6 +7,10 @@ requests are fixtures; no model or job-board service is contacted.
 
 The Northstar Books listing continues the example from Chapters 5 and 6.
 
+## Get the example
+
+Save [tool_use.py](tool_use.py) and [test_tool_use.py](test_tool_use.py) in the same folder, or clone the [repository](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/07-tool-use/example) and open `docs/sections/07-tool-use/example`. Run the commands below from that folder.
+
 ## Requirements
 
 - Python 3.10 or later

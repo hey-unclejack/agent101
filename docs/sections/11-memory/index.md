@@ -86,7 +86,7 @@ Suppose I later say that I now prefer evening shifts. Saving the correction unde
 
 Correction and deletion are part of the memory design. If the value changes but the old note stays in use, the assistant may repeat stale advice. If a user asks for deletion, the application should not keep silently reintroducing the same item from another copy it controls.
 
-The complete program brings these pieces together in a small command-line tool. It supports `remember`, `recall`, and `forget`, so you can save a preference in one process and retrieve it in another. Run the [example instructions](example/README.md) for the exact commands and checks. The [complete runnable source](example/memory_store.py) is also shown here:
+The complete program brings these pieces together in a small command-line tool. It supports `remember`, `recall`, and `forget`, so you can save a preference in one process and retrieve it in another. Use [`memory_store.py`](example/memory_store.py) with the [setup and verification commands](example/README.md). It runs with Python 3.10 or later and uses the standard library.
 
 ```python
 --8<-- "sections/11-memory/example/memory_store.py:complete-program"

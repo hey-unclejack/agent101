@@ -13,8 +13,11 @@ language model.
 
 ## Install
 
-From this directory, create and activate a virtual environment, then install
-the pinned dependency:
+Save [`mcp_job_demo.py`](mcp_job_demo.py) and
+[`requirements.txt`](requirements.txt) from the
+[example directory](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/17-mcp-and-external-capabilities/example)
+in one folder. Open a terminal there, then create and activate a virtual
+environment and install the pinned dependency.
 
 ```bash
 python3 -m venv .venv
@@ -22,7 +25,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+On Windows PowerShell, use `py -3 -m venv .venv` and activate with
+`.venv\Scripts\Activate.ps1` before installing.
 
 ## Run
 

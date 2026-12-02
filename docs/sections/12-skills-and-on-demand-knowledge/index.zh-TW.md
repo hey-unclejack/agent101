@@ -67,6 +67,8 @@ sequenceDiagram
 
 Northstar 的小型範例有一個 `SKILL.md`，描述何時該比較職缺，以及比較步驟。另一個 `comparison-criteria.md` 則列出要檢查的欄位。主檔會指向參考資料，讓額外細節只在比較需要時才載入。你可以查看[範例 Skill 指示](example/compare-job-listing/SKILL.md)、[比較條件](example/compare-job-listing/references/comparison-criteria.md)，以及[這個範例能說明與不能證明的部分](example/README.md)。
 
+網頁版會從操作指示開始顯示。開啟 [SKILL.md 原始檔](https://github.com/hey-unclejack/agent101/blob/main/docs/sections/12-skills-and-on-demand-knowledge/example/compare-job-listing/SKILL.md)，就能看到檔案開頭的 `name` 和 `description`。
+
 這個資料夾使用白話指示：只採用使用者確實提供的偏好、把未知資訊標示為未知，不要猜測。它展示的是檔案格式和一套建議程序，並不是實際執行 Skill 的 Agent 示範。
 
 ## 共用格式不代表用戶端行為相同

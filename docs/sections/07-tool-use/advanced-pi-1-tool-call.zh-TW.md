@@ -17,7 +17,7 @@
 ## 提出要求只是開始
 
 想像工具使用章的 Northstar Books 助理收到這個問題：「Customer Support
-Associate 這個職缺何時截止？」模型可能會提出呼叫 `get_job_deadline`
+Associate 這個職缺何時截止？」模型可能會提出呼叫 `get_application_deadline`
 工具，並附上職稱。這是本課程用來說明概念的情境；Pi 本身並沒有這個
 求職工具。
 

@@ -1,9 +1,9 @@
+# --8<-- [start:complete-program]
 """A small client-side Agent Loop using one local read-only function."""
 
 from dataclasses import dataclass
 import json
 
-# --8<-- [start:complete-program]
 MODEL = "gpt-5.4-mini-2026-03-17"
 MAX_MODEL_REQUESTS = 3
 TASK = (

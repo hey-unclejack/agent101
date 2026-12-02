@@ -112,7 +112,7 @@ sequenceDiagram
 
 本範例只保留本章需要的責任。它不呼叫模型、不強制檢查任務依賴或完成證據，計畫也只存在於記憶體中。表格說明一份可用的計畫需要哪些內容；程式則示範應用程式如何保存和回傳進度。第 10 章會處理更長對話中的資訊管理問題。
 
-完整範例需要 Python 3.10 或更新版本，請查看[範例說明](example/README.md)：
+完整範例需要 Python 3.10 或更新版本，請查看[範例說明](example/README.zh-TW.md)：
 
 ```bash
 cd docs/sections/09-planning-and-task-decomposition/example
@@ -120,11 +120,13 @@ python3 todo_write.py
 python3 -m unittest -v
 ```
 
-測試會確認更新會替換目前計畫、格式錯誤時保留舊狀態，以及規劃 handler 和職缺查詢 handler 各自負責不同工作。這些檢查驗證的是本機應用程式，不是模型的規劃能力。[完整可執行程式](example/todo_write.py)如下。
+測試會確認更新會替換目前計畫、格式錯誤時保留舊狀態，以及規劃 handler 和職缺查詢 handler 各自負責不同工作。這些檢查驗證的是本機應用程式，不是模型的規劃能力。你也可以下載 [`todo_write.py`](example/todo_write.py)。
 
-```python
---8<-- "sections/09-planning-and-task-decomposition/example/todo_write.py:complete-program"
-```
+??? note "完整可執行程式"
+
+    ```python
+    --8<-- "sections/09-planning-and-task-decomposition/example/todo_write.py:complete-program"
+    ```
 
 我現在會把計畫看成 Harness 中一小塊可檢視的狀態：它讓 Agent 記下自己提出了哪些步驟，以及哪些步驟被標示為完成。實際工作仍由工具執行；判定完成仍要看證據。
 

@@ -1,6 +1,6 @@
 # Agent Loop
 
-*Uncle Jack's Agent Notes · Updated 2026-12-01 · About 8 minutes*
+*Uncle Jack's Agent Notes · Updated 2026-12-02 · About 8 minutes to read, plus time to run the example*
 
 A model can summarize a job posting in one response. But if I ask which job I saved, the answer lives in my application's saved list. The model cannot inspect that list by itself. The application has to let it request a lookup, run that lookup, and return the result.
 
@@ -74,13 +74,13 @@ The application-side operation searches two fictional saved postings. It returns
 --8<-- "sections/06-agent-loop/example/agent_loop.py:job-search-adapter"
 ```
 
-Here is the assembled program. With an API key, it sends real requests to a model; the job records are still fixed teaching data:
+Use the [setup and run instructions](example/README.md) with [`agent_loop.py`](example/agent_loop.py) and [`requirements.txt`](example/requirements.txt). The live example uses Python 3.10 or later, `openai==3.60.0`, network access, and `OPENAI_API_KEY`. A run may send several model requests and incur token charges. The offline tests use prepared responses to check the application's handoff. Whether a live model chooses the search or describes the fictional results correctly is a separate question.
 
-```python
---8<-- "sections/06-agent-loop/example/agent_loop.py:complete-program"
-```
+??? note "Complete runnable program"
 
-The example uses Python 3.10 or later, `openai==3.60.0`, network access, and `OPENAI_API_KEY`. A run may make several model requests and incur token charges. The [example README](example/README.md) has setup and run commands. Its tests use prepared responses, so they check the application's handoff without an API key or network. They do not prove that a live model will choose the search or describe the result correctly.
+    ```python
+    --8<-- "sections/06-agent-loop/example/agent_loop.py:complete-program"
+    ```
 
 Chapter 7 adds more named operations and explains how an application connects each request to work it can perform. For a source-level look at Pi, continue with [Dissecting Pi's Agent Loop (optional reading)](advanced-pi-1-loop-boundary.md). The reusable idea here is smaller: **ask the model, carry out a requested operation in the application, return its result, then stop when the model answers or the request limit is reached.**
 

@@ -8,7 +8,7 @@ MCP 不會替 Agent 裝上一個新大腦。它提供一種共通方式，讓 AI
 
 ## Northstar 得查詢對話框以外的資料
 
-回到第 12 章的 Northstar Books 求職助手。我請它找台北的職缺。職缺資料放在別處：可能是求職網站、公司的招募系統，或整理職缺資訊的服務。
+[第 12 章](../12-skills-and-on-demand-knowledge/index.zh-TW.md)裡，Northstar Books 求職助手把一筆已收藏的職缺和我的偏好做比較。這次我請同一個助手找台北的職缺。資料可能來自求職網站、公司的招募系統，或整理職缺資訊的服務。
 
 AI 應用程式需要一種方式，向外部服務查詢資料，再把答案帶回來。若每個應用程式都自行連接每個服務，雙方就可能各自發明一套連接方式。這裡的 connector（連接器）是負責在兩個系統之間轉換訊息的部分。連接器愈多，相同的整合工作也愈容易重複出現。
 
@@ -89,13 +89,11 @@ MCP server 可以提供操作以外的能力。規格把 **tool** 描述為模�
 --8<-- "sections/17-mcp-and-external-capabilities/example/mcp_job_demo.py:client-call"
 ```
 
-最後，以下是組合完成的程式：
+把 [`mcp_job_demo.py`](example/mcp_job_demo.py) 和 [`requirements.txt`](example/requirements.txt) 存在同一個資料夾，就可以試跑完整程式。使用 Python `3.11` 或更新版本，安裝指定版本的 `mcp==2.3.0`，再從該資料夾執行 `python mcp_job_demo.py`。Client 會直接呼叫工具，印出兩筆虛構的台北職缺。[安裝與驗證說明](example/README.zh-TW.md)列出了預期輸出，可以對照檢查這次協定交換。
 
 ```python
 --8<-- "sections/17-mcp-and-external-capabilities/example/mcp_job_demo.py:complete"
 ```
-
-執行需要 Python `3.11` 或更新版本。從範例資料夾安裝 `requirements.txt` 中固定的 `mcp==2.3.0`，再執行 `python mcp_job_demo.py`。預期會看到兩筆虛構的台北職缺。這裡沒有呼叫模型，Client 直接呼叫 tool。這能讓我們看到 MCP 的資料交換，但沒有展示 Agent 如何判斷什麼時候該使用工具。完整安裝和驗證步驟見[範例 README](example/README.md)。
 
 本文依據 MCP 規格版本 `2026-07-28`。此版本的基礎協定使用無狀態、各自完整的請求，並在每個請求中協商能力。較舊的教學可能會展示早期版本的連線握手和 session ID；不要把這些舊版細節視為所有 MCP 版本的必要條件。([目前規格](https://modelcontextprotocol.io/specification/2026-07-28)；[版本更新說明](https://blog.modelcontextprotocol.io/posts/2026-07-28/)。)
 

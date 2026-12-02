@@ -8,7 +8,7 @@ MCP server 可以描述一項工具，但這不代表 Agent 立刻就能使用�
 
 ## 共用插頭，仍然需要轉接頭
 
-上一章裡，Northstar Books 透過 MCP server 查詢職缺。現在假設 Northstar 是用 Pi 建立的。Server 提供 `search_jobs` 工具，但光是 server 宣告這項工具，Pi 的 Agent 還不能直接使用它。
+[第 17 章主文](index.zh-TW.md)裡，Northstar Books 透過 MCP server 查詢職缺。現在假設 Northstar 是用 Pi 建立的。Pi 必須先把 server 提供的 `search_jobs` 工具交給 Agent，Agent 才能使用。
 
 兩邊的介面有關聯，但並不相同。MCP 說明 client 如何詢問 server 提供哪些工具，以及如何請 server 執行其中一項。Pi 的 Agent 則期待工具符合 Pi 自己的格式。Pi 必須把兩者接起來。
 
@@ -30,8 +30,6 @@ Northstar 求職搜尋只是用來追蹤流程的示意情境；它不是 Pi 內
 
 我查閱了 Pi 官方發布版本 `v1.7.0` 的原始碼，版本標籤對應 commit [`fb0fe82`](https://github.com/earendil-works/pi/commit/fb0fe823539f6d04850f6e34748c01f01f212e1f)，查閱日期為 2026-12-02。三張短圖依序追蹤工具發現、註冊，再到後續的一次呼叫。呼叫流程假設 Pi 使用 `direct` 設定；該版本文件記載的預設值是 `codemode`。
 
-<div class="agent101-wide-diagram" role="region" aria-label="可橫向捲動的圖表：MCP 工具發現流程" tabindex="0" markdown="1">
-
 ```mermaid
 sequenceDiagram
     %% visual-id: pi-mcp-tool-discovery
@@ -45,12 +43,8 @@ sequenceDiagram
     Server-->>Client: 工具清單
     Client-->>Ext: 已發現的工具
 ```
-</div>
-<p>在窄螢幕上可橫向捲動圖表，查看所有參與者。</p>
 
 Extension 會把找到的工具說明交給 Pi 的工具轉接層，再由它轉成 Pi 工具定義，提供給 Agent。這就是共用 MCP 工具描述與 Pi 自有工具介面之間的接點。
-
-<div class="agent101-wide-diagram" role="region" aria-label="可橫向捲動的圖表：Pi 工具註冊流程" tabindex="0" markdown="1">
 
 ```mermaid
 sequenceDiagram
@@ -64,12 +58,8 @@ sequenceDiagram
     Adapter-->>Ext: Pi 工具定義
     Ext->>Agent: 註冊工具
 ```
-</div>
-<p>在窄螢幕上可橫向捲動圖表，查看所有參與者。</p>
 
 最後一張圖追蹤一次示意的 `search_jobs` 呼叫。固定版本的原始碼中，轉接層的執行函式會呼叫 MCP client，再把結果轉換回來。此呼叫流程假設使用 `direct` 暴露設定；Pi 文件記載的 `v1.7.0` 預設值是 `codemode`。
-
-<div class="agent101-wide-diagram" role="region" aria-label="可橫向捲動的圖表：MCP 工具呼叫與結果" tabindex="0" markdown="1">
 
 ```mermaid
 sequenceDiagram
@@ -87,8 +77,6 @@ sequenceDiagram
     Client-->>Adapter: CallToolResult
     Adapter-->>Agent: Pi 工具結果
 ```
-</div>
-<p>在窄螢幕上可橫向捲動圖表，查看所有參與者。</p>
 
 固定版本的原始碼把這些責任分在四個檔案中：
 
@@ -104,7 +92,7 @@ sequenceDiagram
 
 ## 版本界線要說清楚
 
-這是特定 Pi 發布版本的案例，不代表 Pi 實作了所有 MCP 版本。Pi `v1.7.0` 在其[協定型別定義](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/src/protocol/types.ts)與 MCP 套件[文件](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/README.md)中，標示支援的協定版本為 `2025-11-25`。上一章則談到較新的 MCP 規格 `2026-07-28`。這裡追蹤的是 Pi 的轉接層，不能據此推論它相容於較新的規格版本。
+這是特定 Pi 發布版本的案例，不代表 Pi 實作了所有 MCP 版本。Pi `v1.7.0` 在其[協定型別定義](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/src/protocol/types.ts)與 MCP 套件[文件](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/README.md)中，標示支援的協定版本為 `2025-11-25`。本章主文則談到較新的 MCP 規格 `2026-07-28`。這裡追蹤的是 Pi 的轉接層，不能據此推論它相容於較新的規格版本。
 
 本篇沒有安裝 Pi、呼叫模型、使用憑證或啟動 MCP server。這是一段有固定版本依據的原始碼導讀，`search_jobs` 仍然只是示意名稱。[Pi 的 MCP 指南](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/docs/mcp.md)說明該版本的設定與工具暴露方式。
 
@@ -113,4 +101,4 @@ sequenceDiagram
 - Pi，[發布版本 `v1.7.0`](https://github.com/earendil-works/pi/releases/tag/v1.7.0)，發布於 2026-11-27；原始碼 commit [`fb0fe823539f6d04850f6e34748c01f01f212e1f`](https://github.com/earendil-works/pi/commit/fb0fe823539f6d04850f6e34748c01f01f212e1f)，查閱日期：2026-12-02。
 - Pi 原始碼：[`runtime.ts`](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/extensions/mcp/runtime.ts)、[`index.ts`](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/extensions/mcp/index.ts)、[`tools.ts`](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/src/extensions/mcp/tools.ts) 與 [`client.ts`](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/src/client.ts)，皆固定連到上述 commit。
 - Pi，[MCP 指南](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/coding-agent/docs/mcp.md)與 [MCP 協定型別定義](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/packages/mcp/src/protocol/types.ts)，皆固定連到同一 commit。
-- Model Context Protocol，[規格 `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28)，上一章討論的版本；查閱日期：2026-12-02。
+- Model Context Protocol，[規格 `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28)，本章主文討論的版本；查閱日期：2026-12-02。

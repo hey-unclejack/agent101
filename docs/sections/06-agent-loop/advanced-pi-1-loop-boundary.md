@@ -120,7 +120,7 @@ This is the useful reading habit: after each model response, ask **what new
 information enters the context, and which condition sends control around
 again?** That question reveals the loop without requiring us to read all 952
 lines in one sitting. Pi's streaming events and the exact timing of queued
-messages add another layer; I leave those for the next Pi companion reading. Tool design and execution belong to Chapter 7, “Tool Use.”
+messages are planned for a follow-up Pi reading that is still in draft. Tool design and execution belong to Chapter 7, “Tool Use.”
 
 I checked Pi `v1.7.0`, released on 2026-11-27; the [official releases
 page](https://github.com/earendil-works/pi/releases) listed it as the latest

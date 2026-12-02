@@ -1,16 +1,21 @@
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
 from capstone import (
+    INSTRUCTIONS,
+    MODEL,
+    TOOLS,
     ModelTurn,
     ToolCall,
     ToolResult,
     agent_loop,
     make_search_executor,
     offer_shortlist,
+    run_agent,
     save_selected_job,
     search_jobs,
 )
@@ -76,6 +81,64 @@ class CapstoneTests(unittest.TestCase):
         self.assertEqual(seen[0], (None, []))
         self.assertEqual(seen[1][0], "response-1")
         self.assertEqual(seen[1][1], [ToolResult("call-1", "two records")])
+
+    def test_openai_adapter_requires_a_first_search_and_sends_matching_records(self):
+        tool_call = SimpleNamespace(
+            type="function_call",
+            call_id="call-1",
+            name="search_jobs",
+            arguments='{"location": "Taipei", "job_type": "part-time"}',
+        )
+        client = Mock()
+        client.responses.create.side_effect = [
+            SimpleNamespace(id="response-1", output=[tool_call], output_text=""),
+            SimpleNamespace(id="response-2", output=[], output_text="Two listings."),
+        ]
+        task = "Find part-time jobs in Taipei"
+        visible_ids = set()
+
+        answer = run_agent(client, task, make_search_executor(visible_ids))
+
+        self.assertEqual(answer, "Two listings.")
+        self.assertEqual(visible_ids, {"NS-101", "HW-207"})
+        self.assertEqual(client.responses.create.call_count, 2)
+        first, second = [request.kwargs for request in client.responses.create.call_args_list]
+        common = {
+            "model": MODEL,
+            "instructions": INSTRUCTIONS,
+            "tools": TOOLS,
+            "parallel_tool_calls": False,
+        }
+        self.assertEqual(first, {**common, "input": task, "tool_choice": "required"})
+        self.assertEqual(
+            second,
+            {
+                **common,
+                "previous_response_id": "response-1",
+                "input": [{
+                    "type": "function_call_output",
+                    "call_id": "call-1",
+                    "output": json.dumps([
+                        {
+                            "id": "NS-101",
+                            "title": "Customer Support Associate",
+                            "company": "Northstar Books",
+                            "location": "Taipei",
+                            "job_type": "part-time",
+                            "schedule": "daytime",
+                        },
+                        {
+                            "id": "HW-207",
+                            "title": "Store Assistant",
+                            "company": "Harbor Works",
+                            "location": "Taipei",
+                            "job_type": "part-time",
+                            "schedule": None,
+                        },
+                    ]),
+                }],
+            },
+        )
 
     def test_request_limit_stops_before_an_extra_tool_execution(self):
         turn = ModelTurn("response-1", "", [ToolCall("call-1", "search_jobs", {})])

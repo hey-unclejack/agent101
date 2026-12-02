@@ -1,3 +1,4 @@
+# --8<-- [start:complete-program]
 """A small job-search Agent with a read-only tool and an approved local save."""
 
 from dataclasses import dataclass
@@ -226,7 +227,6 @@ def run_agent(client, task, execute_tool):
 # --8<-- [end:agent-loop]
 
 
-# --8<-- [start:complete-program]
 def main():
     from openai import OpenAI
 

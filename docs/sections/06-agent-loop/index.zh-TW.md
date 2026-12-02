@@ -1,6 +1,6 @@
 # Agent Loop
 
-*Uncle Jack 的 Agent 筆記 · 更新於 2026-12-01 · 約 8 分鐘*
+*Uncle Jack 的 Agent 筆記 · 更新於 2026-12-02 · 正文約 8 分鐘，另計範例操作時間*
 
 模型可以用一次回覆摘要職缺。但如果我問「我收藏了哪個職缺」，答案在應用程式保存的清單裡，模型自己看不到。應用程式必須讓模型提出查詢、執行查詢，再把結果交回去。
 
@@ -71,13 +71,13 @@ OpenAI adapter 會在共用格式與 Responses API 之間轉換。例如，它�
 --8<-- "sections/06-agent-loop/example/agent_loop.py:job-search-adapter"
 ```
 
-以下是組合完成的程式。設定 API key 後，它會真的向模型送出請求；職缺資料仍是固定的教學資料：
+可用 [`agent_loop.py`](example/agent_loop.py) 和 [`requirements.txt`](example/requirements.txt)，依照[安裝與執行說明](example/README.zh-TW.md)操作。即時範例需要 Python 3.10 以上版本、`openai==3.60.0`、網路連線和 `OPENAI_API_KEY`。一次執行可能送出多次模型請求，並依 token 用量產生費用。離線測試用預先準備的回應來檢查應用程式如何交接結果。至於即時模型會不會選擇搜尋、能不能正確描述虛構的職缺資料，要另外驗證。
 
-```python
---8<-- "sections/06-agent-loop/example/agent_loop.py:complete-program"
-```
+??? note "完整可執行程式"
 
-範例需要 Python 3.10 以上版本、`openai==3.60.0`、網路連線和 `OPENAI_API_KEY`。一次執行可能呼叫模型多次，並依 token 用量產生費用。[範例說明](example/README.zh-TW.md)列有安裝和執行方式。測試使用預先準備的回應，不需要 API key 或網路，因此只能檢查應用程式的交接流程，不能證明真實模型一定會選擇搜尋，或正確描述結果。
+    ```python
+    --8<-- "sections/06-agent-loop/example/agent_loop.py:complete-program"
+    ```
 
 第 7 章會加入更多具名工作，並說明應用程式如何把每項請求接到可執行的工作。若想從原始碼了解 Pi 的實作，可以接著讀[拆解 Pi 的 Agent Loop（選讀）](advanced-pi-1-loop-boundary.zh-TW.md)。目前先記住這個可重複使用的想法：**詢問模型、由應用程式執行模型要求的工作、交回結果，收到答案或達到請求上限時停止。**
 

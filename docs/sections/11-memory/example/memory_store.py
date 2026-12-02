@@ -1,3 +1,4 @@
+# --8<-- [start:complete-program]
 """A tiny, local memory store for the Northstar Books lesson example."""
 
 from __future__ import annotations
@@ -9,7 +10,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-# --8<-- [start:complete-program]
 @dataclass(frozen=True)
 class MemoryItem:
     user_id: str

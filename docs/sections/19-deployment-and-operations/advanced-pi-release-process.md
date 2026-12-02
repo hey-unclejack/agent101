@@ -28,48 +28,60 @@ The resulting Node and Bun distributions get quick checks such as startup, versi
 
 The release script then prepares the version commit and pushes a tag. In the documented workflow, that tag starts automation. The npm path publishes packages, checks that each public package is available at the tagged version, and only then updates Pi's latest-release marker. In parallel, a Nix build checks the tagged source; the `stable` channel advances only when that build succeeds. The instructions say a failed Nix build leaves `stable` on its previous release. Because a tag cannot be fixed in place, the documented recovery is to fix the main branch and include the fix in a later release. ([Pi release instructions at the pinned commit](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/.pi/skills/release.md); [Pi `v1.7.0` release](https://github.com/earendil-works/pi/releases/tag/v1.7.0), checked 2026-12-02.)
 
+### Check the candidate before pushing a tag
+
+Read this flow from top to bottom. In the usual release path, local smoke tests check the packaged candidate, then the release script checks the project before the tag starts CI.
+
 ```mermaid
-sequenceDiagram
+flowchart TB
     %% visual-id: pi-release-gates
-    accTitle: Pi's documented release checks and distribution paths
-    accDescr: The maintainer builds an unpublished candidate and checks the Node and Bun outputs. If those checks pass, the maintainer runs Pi's release script, which runs project checks, the test suite, and a packed-install check before preparing and pushing a version tag. The tag starts CI release jobs. In parallel, one path publishes npm packages; CI then checks that the exact versions and package archives are available before updating Pi's latest-release marker. Only an npm publish or announcement failure enters the documented repair-and-rerun path. The other path builds the tagged source for Nix, advancing the stable branch only on success; on failure it keeps the previous stable version and ships a fix in a later release. This is a source reconstruction, not a record of a completed v1.7.0 run.
-    actor Maintainer
-    participant Local as Local release build
-    participant Release as Release script
-    participant CI as Release automation
-    participant NPM as npm registry
-    participant Marker as Latest release marker
-    participant Nix as Nix stable channel
-    Maintainer->>Local: Build unpublished candidate
-    Local-->>Maintainer: Node and Bun artifacts
-    alt Smoke checks pass
-        Maintainer->>Release: Run checks, tests, packed-install check, then prepare release
-        Release->>CI: Push version tag
-        Note over CI: Tag starts distribution jobs
-        par npm distribution
-            CI->>NPM: Publish tagged package versions
-            CI->>NPM: Check tagged versions and package archives
-            NPM-->>CI: Report package availability
-            alt Packages verified
-                CI->>Marker: Update latest-release marker
-            else Packages not verified
-                Note over Marker: Keep previous release marker
-            end
-        and Nix distribution
-            CI->>Nix: Build tagged source
-            alt Nix build succeeds
-                CI->>Nix: Advance stable channel
-            else Nix build fails
-                Note over Nix: Keep previous stable and ship a fix in a later release
-            end
-        end
-        opt npm publish or announcement fails
-            Maintainer->>CI: Fix issue and rerun the failed npm job
-            Note over CI: Do not repeat the release script for the pushed tag
-        end
-    else Smoke checks fail
-        Maintainer->>Local: Correct candidate and check again before tagging
-    end
+    accTitle: Local checks before pushing a Pi release tag
+    accDescr: In the usual release path, build the unpublished Node and Bun packages and smoke-test them outside the repository. If the smoke tests fail, fix and rebuild the candidate. After they pass, run the release script. The script runs project checks, tests and a packed-install check. Fix and recheck if those fail. Once the required checks pass, push the tag that starts both distribution workflows.
+    Build["Build unpublished<br/>Node and Bun packages"] --> Smoke["Smoke-test outside<br/>the repository"]
+    Smoke --> Passed{"Smoke tests pass?"}
+    Passed -->|No| Repair["Fix the candidate"]
+    Repair --> Build
+    Passed -->|Yes| Check["Run release-script checks"]
+    Check --> Ready{"Checks pass?"}
+    Ready -->|No| Fix["Fix and recheck"]
+    Fix --> Check
+    Ready -->|Yes| Tag["Push version tag"]
+```
+
+The same push starts the npm and Nix workflows independently. Each has its own condition for making the new release visible.
+
+### Verify npm packages before announcing
+
+```mermaid
+flowchart TB
+    %% visual-id: pi-release-npm
+    accTitle: npm publication and its announcement gate
+    accDescr: The pushed tag starts the npm workflow. The workflow publishes the tagged packages. If publication succeeds, the announcement job checks exact versions and tarball availability, then writes the latest-release marker. If publishing or announcing fails, keep the previous marker and rerun the failed job after fixing the problem. Use the same pushed tag.
+    Tag["Push version tag"] --> Publish["Publish tagged npm packages"]
+    Publish --> Published{"Publish succeeded?"}
+    Published -->|Yes| Announce["Verify packages<br/>Update marker only if verified"]
+    Announce --> Announced{"Announcement succeeded?"}
+    Announced -->|Yes| Current["pi.dev shows the new release"]
+    Published -->|No| PublishFix["Fix and rerun<br/>the publish job"]
+    PublishFix --> Publish
+    Announced -->|No| AnnounceFix["Fix and rerun<br/>the announcement job"]
+    AnnounceFix --> Announce
+```
+
+Until the announcement job updates the marker, it still points to the previously announced release.
+
+### Build the tagged source before advancing Nix stable
+
+```mermaid
+flowchart TB
+    %% visual-id: pi-release-nix
+    accTitle: Nix stable advances after a successful build
+    accDescr: The pushed tag starts the Nix build. After it succeeds, advance stable to the tag. If the build fails, keep stable on the previous version. Fix the main branch and ship the fix in a later release.
+    Tag["Push version tag"] --> Build["Build tagged source for Nix"]
+    Build --> Ready{"Build succeeded?"}
+    Ready -->|Yes| Stable["Advance stable"]
+    Ready -->|No| Keep["Keep previous stable"]
+    Keep --> Fix["Ship a fix in a later release"]
 ```
 
 This procedure has more than one success condition. A tag can exist even when a publishing job still needs repair. The npm release marker waits for availability checks, while the Nix stable branch waits for a successful build. Those separate gates make the release state easier to understand than a single “done” checkbox. They also narrow the recovery action: retry a failed distribution job where possible, but use a future version when the tagged source itself needs a fix.

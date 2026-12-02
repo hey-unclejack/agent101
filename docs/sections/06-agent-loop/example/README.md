@@ -5,9 +5,8 @@ connects the model response to one read-only search over a small, fictional
 saved-job list. The model may ask for a search; Python performs it and returns
 the matching title, company, and location.
 
-The Northstar Books listing continues the sample job posting introduced in
-Chapter 5. No real job board is contacted, and the program does not submit an
-application or contact an employer.
+The Northstar Books listing introduced in Chapter 5 is one of the sample
+records. The program searches local records and displays the model's answer.
 
 ## Requirements
 
@@ -21,8 +20,11 @@ The `openai` package version is pinned in `requirements.txt`.
 
 ## Install
 
-From this directory, create and activate a virtual environment, then install
-the dependency:
+Save [`agent_loop.py`](agent_loop.py), [`requirements.txt`](requirements.txt),
+and [`test_agent_loop.py`](test_agent_loop.py) from the
+[example directory](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/06-agent-loop/example)
+in one folder. Open a terminal in that folder, then create and activate a
+virtual environment and install the dependency.
 
 ```bash
 python3 -m venv .venv
@@ -52,7 +54,8 @@ python agent_loop.py
 The model is asked to find the saved Customer Support Associate opening and
 identify its company and location. If it requests the search, the application
 returns the matching fictional record and lets the model answer. Wording can
-vary; a run may stop if the model does not finish within three requests.
+vary. The program stops with an error if the model has not answered after 3
+requests.
 
 ## Verify without an API key
 

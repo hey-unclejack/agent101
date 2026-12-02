@@ -6,6 +6,10 @@ application submission, and denies a known email operation that the policy
 does not authorize.
 The prepared requests are fixtures, not model responses.
 
+## Get the example
+
+Save [permissions.py](permissions.py) and [test_permissions.py](test_permissions.py) in the same folder, or clone the [repository](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/08-permissions-and-guardrails/example) and open `docs/sections/08-permissions-and-guardrails/example`. Run the commands below from that folder.
+
 ## Requirements
 
 - Python 3.10 or later

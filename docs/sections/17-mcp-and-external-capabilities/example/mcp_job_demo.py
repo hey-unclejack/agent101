@@ -1,3 +1,4 @@
+# --8<-- [start:complete]
 """Local MCP client/server demo using fictional Northstar job listings."""
 
 import anyio
@@ -8,7 +9,6 @@ import sys
 from mcp import Client, StdioServerParameters
 from mcp.server import MCPServer
 
-# --8<-- [start:complete]
 # --8<-- [start:server-setup]
 mcp = MCPServer("Northstar Jobs")
 

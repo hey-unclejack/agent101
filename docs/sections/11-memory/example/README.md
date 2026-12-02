@@ -12,8 +12,13 @@ natural-language request is relevant to a saved fact.
 
 ## Run
 
-From this directory, create a fresh temporary database and save a preference
-that the user asked Northstar to keep:
+Save [`memory_store.py`](memory_store.py) and
+[`test_memory_store.py`](test_memory_store.py) from the
+[example directory](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/11-memory/example)
+in one folder. Open a terminal there and run the commands below in the same
+shell on macOS or Linux. The first command creates a temporary directory for a
+fresh database. The program then saves a preference the user asked Northstar
+to keep.
 
 ```bash
 DEMO_DIR=$(mktemp -d)

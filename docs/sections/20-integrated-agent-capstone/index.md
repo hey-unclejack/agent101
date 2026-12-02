@@ -21,10 +21,14 @@ stay with the person looking for work.
 
 For this capstone, the model can choose how to search and summarize the records
 it receives. A small application connects it to one search tool that reads a
-local sample catalog. The model never gets a tool that writes or contacts an
-employer. After the search, the application shows the returned listing IDs. The
-reader chooses an ID, and the application asks once more before adding it to a
-local shortlist.
+local sample catalog. In a live run, the application sends what you type and
+the matching fictional listings to OpenAI. The catalog and shortlist are
+stored on your computer. The ID you select for saving and your confirmation
+stay in the application. Use a sample request without personal details.
+
+After the search, the application shows the returned listing IDs. The reader
+chooses an ID, and the application asks once more before adding it to the
+shortlist. The model receives one read-only tool.
 
 That final step is deliberately ordinary. If the reader presses Enter or says
 no, nothing is saved. If they choose an ID that was not in the displayed
@@ -41,8 +45,9 @@ and there is no need to ask another Agent to do a separate piece of work.
 The same reasoning applies to Skills and MCP. Reusable instructions would help
 if the assistant needed a repeated procedure across tasks. An MCP connection
 would help if it needed to reach a separate service. Neither is required to
-search three local examples. Chapter 19 already covers what changes when a
-prototype becomes a deployed service; this capstone stays on one computer.
+search three local examples. Chapter 19 covers what changes when a prototype
+becomes a deployed service. In this capstone the terminal program runs on your
+computer and uses a hosted model.
 
 The useful integration is smaller: one model loop, one read-only tool, one
 application-owned check before a local write, and tests for both the allowed
@@ -131,12 +136,10 @@ application. They are not the model making an unchecked write.
 
 ## Build it in small pieces
 
-The runnable version continues the local job-search example from Chapter 6. It
-uses a real OpenAI Responses API request, but keeps its data and the optional
-shortlist file on the same computer. The model receives one strict function
-schema, a description of the permitted inputs; the program handles the lookup.
-That split is the same tool boundary
-described in the [OpenAI tools guide](https://developers.openai.com/api/docs/guides/tools).
+This example builds on the loop in Chapter 6 with a catalog search on your
+computer and model requests through the OpenAI Responses API. The model
+receives one strict function schema, a description of the permitted inputs.
+[OpenAI tools guide](https://developers.openai.com/api/docs/guides/tools).
 
 First, the application defines what data exists and what search request it
 will accept. The schedule may be absent, so the local record keeps that value
@@ -165,10 +168,23 @@ format and the provider API format, connects those steps to the Responses API.
 --8<-- "sections/20-integrated-agent-capstone/example/capstone.py:agent-loop"
 ```
 
+Suppose you enter “Find part-time jobs in Taipei” and the model asks to search
+for location `"Taipei"` and job type `"part-time"`. Here is what crosses the
+API boundary on that path.
+
+| Model request | What the application sends to OpenAI |
+| --- | --- |
+| Initial request | The text you entered in `input`, the model name, the example's instructions, and the `search_jobs` schema. The request requires a tool call and disables parallel tool calls. |
+| Request after the local search | The prior response ID, model name, instructions, and tool schema, with parallel tool calls disabled again. The `input` is now a `function_call_output` item. It carries the tool call ID and an `output` string containing the matching listings as JSON. Each listing includes `id`, `title`, `company`, `location`, `job_type`, and `schedule`. For these filters the matches are NS-101 and HW-207. HW-207 has a `null` schedule. |
+
+On this path, a final answer takes two model requests. Another search adds a
+request, up to the loop's limit of four. The shortlist prompt runs afterward
+and handles the selected ID and confirmation locally.
+
 The complete program connects the search, loop, and post-run approval prompt.
-The full source and the instructions to run it are in the
-[example directory](example/README.md). The code shown below is the same
-canonical file, included here so the pieces can be followed as one program.
+Use [`capstone.py`](example/capstone.py) and
+[`requirements.txt`](example/requirements.txt) with the
+[setup and verification instructions](example/README.md).
 
 ??? note "Complete runnable program"
 
@@ -182,7 +198,8 @@ The tests use prepared model turns, so they run without an API key or network.
 They check that a search result returns to the next model turn; that the
 application rejects unknown tools, extra search arguments, and IDs that were
 not shown; and that declining approval leaves the shortlist unchanged. The
-approval test writes to a temporary directory.
+approval test writes to a temporary directory. A fake API client also checks
+the exact two requests in the example above.
 
 Those tests establish the behavior of the application code under the cases
 they cover. They do not establish that a live model will always pick the right

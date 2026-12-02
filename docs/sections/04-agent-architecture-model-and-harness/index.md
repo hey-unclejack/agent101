@@ -107,7 +107,7 @@ running code or opening files. Other tasks need an execution environment; many
 do not. The architecture should provide the capabilities the task needs
 without treating every Agent as if it were a coding tool.
 
-The next chapter will examine the repeated model-and-result cycle. For now,
+Chapter 5 follows one request to a model and its response. Chapter 6 shows how the exchange can repeat. For now,
 the boundary is enough: **the harness manages the model's interaction with
 tools, while the product handles how a person starts and receives the work.**
 

@@ -19,7 +19,7 @@ below is still a snapshot of that version, not a rule for every agent.
 Imagine the Northstar Books assistant from the Tool Use chapter receives this
 request:
 “When does the Customer Support Associate role close?” The model could ask
-for a tool named `get_job_deadline` and provide the job title. That sentence
+for a tool named `get_application_deadline` and provide the job title. That sentence
 describes our course example; Pi does not come with this job-search tool.
 
 Even when a model names a tool, the application still has work to do. It has

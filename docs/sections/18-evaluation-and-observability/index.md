@@ -42,7 +42,7 @@ For Northstar, “find good jobs” is too vague to grade consistently. I would 
 
 | Example request | Check the final answer | Check the important work |
 | --- | --- | --- |
-| Find daytime, part-time design roles in Taipei | Suggested roles match the stated location and schedule when the listing says so; each result points to its source | The search request includes Taipei and design work; the Agent checks the returned listing details before describing a schedule |
+| Find daytime, part-time design roles in Taipei | Each recommended role is in Taipei and the listing supports daytime hours, part-time employment, and design work. Each result links to its source. | The search request includes Taipei and design work; the Agent checks the returned listing details before describing a schedule |
 | A listing does not say when the work takes place | The answer marks the schedule as unknown instead of guessing | The trace shows the Agent received no schedule information from that listing |
 | A listing clearly says full-time | It is not presented as a part-time match | The returned listing details show the full-time condition that explains its exclusion |
 
@@ -75,7 +75,9 @@ sequenceDiagram
         Grader-->>Maintainer: Report criterion results
         opt Result is unexpected
             Maintainer->>Trace: Inspect this run's sequence
-            Maintainer->>Cases: Add a verified, clear failure case
+            opt A clear failure case is verified
+                Maintainer->>Cases: Add the case to the test set
+            end
         end
     end
 ```

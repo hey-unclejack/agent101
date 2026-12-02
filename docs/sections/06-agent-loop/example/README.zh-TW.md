@@ -2,7 +2,7 @@
 
 這支程式會實際呼叫 OpenAI Responses API。共用的 loop 會連接模型回應和一項唯讀搜尋；搜尋內容是少量虛構的收藏職缺。模型可能會要求搜尋，Python 執行查詢後，會把符合的職稱、公司和地點交回模型。
 
-Northstar Books 的職缺承接第 5 章的範例。不會連接真實求職網站，也不會送出求職申請或聯絡雇主。
+第 5 章的 Northstar Books 職缺是其中一筆範例資料。程式查詢本機資料，並顯示模型的回答。
 
 ## 需求
 
@@ -15,7 +15,10 @@ Northstar Books 的職缺承接第 5 章的範例。不會連接真實求職網�
 
 ## 安裝
 
-在此目錄建立並啟用虛擬環境，再安裝套件：
+從[範例目錄](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/06-agent-loop/example)
+取得 [`agent_loop.py`](agent_loop.py)、[`requirements.txt`](requirements.txt)
+和 [`test_agent_loop.py`](test_agent_loop.py)，存到同一個資料夾。在該資料夾開啟
+終端機，建立並啟用虛擬環境，再安裝套件。
 
 ```bash
 python3 -m venv .venv

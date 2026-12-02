@@ -6,6 +6,7 @@ repo_name: hey-unclejack/agent101
 edit_uri: edit/main/docs/
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.tabs
@@ -30,8 +31,11 @@ theme:
         name: Switch to light mode
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/reading-navigation.css
 extra_javascript:
   - javascripts/mermaid-init.mjs
+hooks:
+  - scripts/notes_site.py
 plugins:
   - search:
       lang:

@@ -86,7 +86,7 @@ sequenceDiagram
 
 修正和刪除都屬於記憶設計的一部分。如果偏好變了，但舊紀錄仍繼續使用，助理可能會一直給過時的建議。如果使用者要求刪除，應用程式也不應從自己控制的另一份副本中，暗中把同一項資料再次帶回來。
 
-完整程式把這些部分組合成一個小型命令列工具，支援 `remember`、`recall` 和 `forget`。你可以在一個程式程序中保存偏好，再由另一個程序取回。確切指令和檢查方式請看[範例說明](example/README.md)。[完整可執行原始碼](example/memory_store.py)也放在這裡：
+完整程式把這些部分組合成一個小型命令列工具，支援 `remember`、`recall` 和 `forget`。你可以在一個程序中保存偏好，再由另一個程序取回。取得 [`memory_store.py`](example/memory_store.py) 後，依照[設定與驗證指令](example/README.zh-TW.md)操作。程式只用到標準函式庫，需要 Python 3.10 或更新版本。
 
 ```python
 --8<-- "sections/11-memory/example/memory_store.py:complete-program"

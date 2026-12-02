@@ -6,6 +6,10 @@ a command that activates it. The files illustrate the open folder shape and a
 plain-language procedure; they do not prove that a model will discover or
 follow the skill.
 
+## Get the sample files
+
+Open the [example directory on GitHub](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/12-skills-and-on-demand-knowledge/example) for the original files, including the metadata at the top of `SKILL.md`. Keep the directory structure when copying them.
+
 ## Contents
 
 - [`compare-job-listing/SKILL.md`](compare-job-listing/SKILL.md): task

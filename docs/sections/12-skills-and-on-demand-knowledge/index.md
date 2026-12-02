@@ -67,6 +67,8 @@ The open [Agent Skills specification](https://agentskills.io/specification) defi
 
 For Northstar, the small sample package has a `SKILL.md` describing when to compare a job listing and the steps to follow. A separate `comparison-criteria.md` lists the fields to check. The main file points to the reference so that its extra detail can be read when the comparison needs it. You can inspect the [sample skill instructions](example/compare-job-listing/SKILL.md), its [comparison criteria](example/compare-job-listing/references/comparison-criteria.md), and a note about [what this sample does and does not demonstrate](example/README.md).
 
+The rendered instructions begin below the metadata. Open the [original SKILL.md](https://github.com/hey-unclejack/agent101/blob/main/docs/sections/12-skills-and-on-demand-knowledge/example/compare-job-listing/SKILL.md) to see the `name` and `description` at the top of the file.
+
 The package uses plain language. It says to use preferences the user has actually provided, label unknown details as unknown, and avoid guessing. It is an example of the file format and a proposed procedure—not a live run of a skill-compatible Agent.
 
 ## The folder is shared; the client behavior can differ

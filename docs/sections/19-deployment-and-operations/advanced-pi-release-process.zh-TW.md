@@ -28,48 +28,60 @@ Pi 提供了另一個值得參考的例子。這裡要發布的對象是 Pi 本�
 
 接著，release script 會準備版本 commit 並推送 tag。依照文件描述，tag 會啟動自動化流程。npm 路徑會發布套件，確認公開的每個套件都能以 tag 上的版本取得，之後才更新 Pi 最新版本標記。另一條 Nix 路徑會建置 tag 對應的原始碼；只有建置成功，`stable` 管道才會前進。文件也說，Nix 建置失敗時，`stable` 會保留上一個版本。Tag 無法就地修正，因此文件建議在 main 分支修好問題，再放進之後的 release。([Pi 在固定 commit 的 release 指引](https://github.com/earendil-works/pi/blob/fb0fe823539f6d04850f6e34748c01f01f212e1f/.pi/skills/release.md)；[Pi `v1.7.0` release](https://github.com/earendil-works/pi/releases/tag/v1.7.0)，查閱日期：2026-12-02。)
 
+### 推送 tag 前先檢查候選版本
+
+由上往下讀這張圖。一般發佈流程會先在本機快速檢查打包後的候選版本。接著，release script 會檢查專案，通過後才推送 tag 啟動 CI。
+
 ```mermaid
-sequenceDiagram
+flowchart TB
     %% visual-id: pi-release-gates
-    accTitle: Pi 文件中描述的 release 檢查與發佈路徑
-    accDescr: 維護者建立尚未公開的候選版本，並檢查 Node 和 Bun 成品。若檢查通過，維護者會執行 Pi 的 release script；script 會在準備並推送版本 tag 前，執行專案檢查、測試和封裝後安裝檢查。Tag 會啟動 CI release 工作。接著兩條路徑並行：一條發布 npm 套件，再由 CI 確認 tag 對應的版本與套件檔案都能取得，才能更新 Pi 最新版本標記。只有 npm 發布或公告失敗，才進入文件記載的修復與重跑流程。另一條建置 tag 對應的 Nix 原始碼，只有成功才推進 stable 分支；失敗時保留先前的 stable 版本，將修正留待下一個 release。這是依來源重建的流程，不是 v1.7.0 實際執行紀錄。
-    actor Maintainer as 維護者
-    participant Local as 本機 release 建置
-    participant Release as Release script
-    participant CI as 發布自動化
-    participant NPM as npm registry
-    participant Marker as 最新版本標記
-    participant Nix as Nix stable 管道
-    Maintainer->>Local: 建立未公開的候選版本
-    Local-->>Maintainer: Node 和 Bun 成品
-    alt 快速檢查通過
-        Maintainer->>Release: 跑專案檢查、測試與封裝安裝檢查；準備 release
-        Release->>CI: 推送版本 tag
-        Note over CI: Tag 啟動發佈工作
-        par npm 發佈路徑
-            CI->>NPM: 發布 tag 對應的套件版本
-            CI->>NPM: 檢查 tag 對應的版本與套件檔案
-            NPM-->>CI: 回覆套件是否可取得
-            alt 套件已驗證
-                CI->>Marker: 更新最新版本標記
-            else 套件尚未驗證
-                Note over Marker: 保留先前的版本標記
-            end
-        and Nix 發佈路徑
-            CI->>Nix: 建置 tag 對應的原始碼
-            alt Nix 建置成功
-                CI->>Nix: 推進 stable 管道
-            else Nix 建置失敗
-                Note over Nix: 保留先前 stable；下一個 release 再帶入修正
-            end
-        end
-        opt npm 發布或公告失敗
-            Maintainer->>CI: 修正問題並重跑 npm 工作
-            Note over CI: 不要為已推送的 tag 重跑 release script
-        end
-    else 快速檢查失敗
-        Maintainer->>Local: 修正候選版本，通過檢查後再打 tag
-    end
+    accTitle: 推送 Pi release tag 前的本機檢查
+    accDescr: 一般發佈流程會先建立尚未公開的 Node 和 Bun 套件，並離開原始碼目錄做快速檢查。如果檢查失敗，修正並重建候選版本。通過後執行 release script，由它執行專案檢查、測試與封裝後的安裝檢查。如果這些檢查失敗，先修正再檢查。所需檢查通過後，推送版本 tag，啟動兩條發佈流程。
+    Build["建立未公開的<br/>Node 和 Bun 套件"] --> Smoke["在原始碼目錄外<br/>做快速檢查"]
+    Smoke --> Passed{"快速檢查通過？"}
+    Passed -->|否| Repair["修正候選版本"]
+    Repair --> Build
+    Passed -->|是| Check["執行 release script 的檢查"]
+    Check --> Ready{"檢查通過？"}
+    Ready -->|否| Fix["修正後重新檢查"]
+    Fix --> Check
+    Ready -->|是| Tag["推送版本 tag"]
+```
+
+同一次推送會各自啟動 npm 和 Nix 發佈流程。兩者各有一項條件，達成後才會對外顯示新版本。
+
+### 確認 npm 套件可取得後才公告
+
+```mermaid
+flowchart TB
+    %% visual-id: pi-release-npm
+    accTitle: npm 套件發佈與公告條件
+    accDescr: 推送的 tag 啟動 npm 流程。發佈流程先發布 tag 對應的套件，成功後由公告工作確認版本一致且套件檔案可取得，再寫入最新版本標記。如果發布或公告失敗，保留原有標記，修正後重跑失敗的工作，沿用已推送的 tag。
+    Tag["推送版本 tag"] --> Publish["發布 tag 對應的 npm 套件"]
+    Publish --> Published{"發布成功？"}
+    Published -->|是| Announce["驗證套件<br/>通過後才更新版本標記"]
+    Announce --> Announced{"公告成功？"}
+    Announced -->|是| Current["pi.dev 顯示新版本"]
+    Published -->|否| PublishFix["修正後重跑發布工作"]
+    PublishFix --> Publish
+    Announced -->|否| AnnounceFix["修正後重跑公告工作"]
+    AnnounceFix --> Announce
+```
+
+公告工作寫入新標記前，標記仍指向上一次公告的版本。
+
+### 建置 tag 對應的原始碼後才推進 Nix stable
+
+```mermaid
+flowchart TB
+    %% visual-id: pi-release-nix
+    accTitle: Nix 建置成功後才推進 stable
+    accDescr: 推送的 tag 啟動 Nix 建置。建置成功就將 stable 推進到這個 tag。如果建置失敗，stable 保留在前一版，在 main 分支修正後，隨之後的 release 發佈。
+    Tag["推送版本 tag"] --> Build["從 tag 對應的原始碼建置 Nix"]
+    Build --> Ready{"建置成功？"}
+    Ready -->|是| Stable["推進 stable"]
+    Ready -->|否| Keep["保留前一版 stable"]
+    Keep --> Fix["隨之後的 release 發佈修正"]
 ```
 
 這個流程有不只一項成功條件。就算 tag 已經存在，發布工作也可能還在等候修復。npm 最新版本標記會等到套件可取得的檢查完成；Nix stable 分支則會等建置成功。和只勾選一個「完成」框相比，這些分開的關卡更清楚呈現 release 目前的狀態。它們也讓復原方式更明確：能修正後重跑的發佈工作就處理該工作；如果 tag 對應的原始碼本身需要修改，就留待下一個版本。

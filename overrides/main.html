@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {{ super() }}
+  {% if notes_navigation %}
+    {% include "partials/agent-notes-navigation.html" %}
+  {% endif %}
+{% endblock %}
+
+{% block config %}
+  {% if i18n_page_locale == "zh-TW" %}
+    {# Material uses the same base for finding the search index and resolving its results. #}
+    {% set base = base_url | tojson %}
+    {% set localized_base = (base_url ~ "/zh-TW/") | tojson %}
+    {{ super() | replace('"base": ' ~ base, '"base": ' ~ localized_base, 1) }}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

@@ -1,6 +1,6 @@
 # 10. (Optional) How Pi Compacts Context
 
-*Uncle Jack's Agent Notes · Pi `v1.7.0` source checked 2026-12-01 · About 7 minutes*
+*Uncle Jack's Agent Notes · Pi `v1.7.0` source checked 2026-12-02 · About 7 minutes*
 
 In the main chapter, I separated the conversation a system keeps from the information it sends to a model for one response. Pi makes that distinction concrete: its coding agent can keep the session record while building a shorter context for a later request.
 
@@ -24,7 +24,7 @@ Pi's automatic path compares the context it is using with a threshold based on t
 
 > `contextTokens > contextWindow - reserveTokens`
 
-The reserve sets when Pi begins compaction; it does not guarantee a fixed amount of output room. In this release, the default reserve is 16,384 tokens, and the setting is configurable. That number describes this version's default; it is not a recommended value for every model or application. Pi also offers a manual `/compact` command. ([Pi v1.7.0 compaction reference](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md#L197-L216); [threshold implementation](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L2621-L2631), checked 2026-12-01.)
+The reserve sets when Pi begins compaction; it does not guarantee a fixed amount of output room. In this release, the default reserve is 16,384 tokens, and the setting is configurable. That number describes this version's default; it is not a recommended value for every model or application. Pi also offers a manual `/compact` command. ([Pi v1.7.0 compaction reference](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md?plain=1#L27-L41); [threshold implementation](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L267-L269), checked 2026-12-02.)
 
 The check is conditional. When the threshold is not crossed, Pi continues with the existing context projection. When it is crossed, the session prepares a compaction before continuing. The sequence diagram shows that one path; it is not a claim that every turn triggers a summary.
 
@@ -57,17 +57,17 @@ The important thing to follow is the order: Pi selects from the active context, 
 
 ## The cut point is chosen from the active projection
 
-Pi's `prepareCompaction` works from a projection of the session path: the entries that make up the active branch's current conversation view. It looks backward through that view to leave a configured amount of recent context, then separates the older messages to summarize from the messages to keep. In `v1.7.0`, the default recent-context target is 20,000 tokens; it is configurable and should not be read as an exact guarantee about the final request size. ([Pi v1.7.0 `prepareCompaction`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L3637-L3744); [cut-point logic](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L2921-L2998), checked 2026-12-01.)
+Pi's `prepareCompaction` works from a projection of the session path: the entries that make up the active branch's current conversation view. It looks backward through that view to leave a configured amount of recent context, then separates the older messages to summarize from the messages to keep. In `v1.7.0`, the default recent-context target is 20,000 tokens; it is configurable and should not be read as an exact guarantee about the final request size. ([Pi v1.7.0 `prepareCompaction`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L861-L901); [cut-point logic](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L791-L818), checked 2026-12-02.)
 
-The cut point also has to respect message structure. For example, a tool result belongs with the tool call that produced it. Splitting those apart would leave an incomplete exchange in the retained context. Pi's rules account for that, and its documentation describes special handling for a long user-message span that cannot fit neatly at the boundary. The implementation has more edge cases than this short trace; the point here is that compaction is not just “delete the oldest fixed number of messages.” ([Pi v1.7.0 compaction boundaries](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md#L261-L319), checked 2026-12-01.)
+The cut point also has to respect message structure. For example, a tool result belongs with the tool call that produced it. Splitting those apart would leave an incomplete exchange in the retained context. Pi's rules account for that, and its documentation describes special handling for a long user-message span that cannot fit neatly at the boundary. The implementation has more edge cases than this short trace; the point here is that compaction is not just “delete the oldest fixed number of messages.” ([Pi v1.7.0 compaction boundaries](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md?plain=1#L100-L136), checked 2026-12-02.)
 
 ## The saved entry changes what the next request sees
 
-After creating the summary, Pi appends a `CompactionEntry` to the session. Among other fields, it contains the summary and a `firstKeptEntryId`: the identifier for the first entry that remains after the summarized span. When Pi later builds the context projection, it uses the compaction summary and entries at or after that boundary. The earlier raw entries remain in the session file, but they are not all replayed into the normal active projection. ([Pi v1.7.0 compaction entry and projection](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md#L211-L249); [entry fields](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md#L298-L319), checked 2026-12-01.)
+After creating the summary, Pi appends a `CompactionEntry` to the session. Among other fields, it contains the summary and a `firstKeptEntryId`: the identifier for the first entry that remains after the summarized span. When Pi later builds the context projection, it uses the compaction summary and entries at or after that boundary. The earlier raw entries remain in the session file, but they are not all replayed into the normal active projection. ([Pi v1.7.0 compaction entry and projection](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/session-format.md?plain=1#L224-L248); [append and rebuild](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/agent-session.ts#L3345-L3350); [entry fields](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md?plain=1#L140-L156), checked 2026-12-02.)
 
-This makes the saved entry more than a short note. It connects two parts of the session: the summary standing in for older context, and the retained entries that continue from a known point. Repeated compactions can build on a prior summary rather than starting from the original session every time. ([Pi v1.7.0 repeated compactions](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md#L211-L249), checked 2026-12-01.)
+This makes the saved entry more than a short note. It connects two parts of the session: the summary standing in for older context, and the retained entries that continue from a known point. Repeated compactions can build on a prior summary rather than starting from the original session every time. ([Pi v1.7.0 repeated compactions](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L715-L731), checked 2026-12-02.)
 
-Pi's default coding-agent compaction can also carry details such as files read or modified. Those details are specific to the coding agent and are not part of a general definition of compaction, so they are not needed to understand the main path. ([Pi v1.7.0 file-operation tracking](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L2253-L2319), checked 2026-12-01.)
+Pi's default coding-agent compaction can also carry details such as files read or modified. Those details are specific to the coding agent and are not part of a general definition of compaction, so they are not needed to understand the main path. ([Pi v1.7.0 file-operation tracking](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts#L1044-L1058), checked 2026-12-02.)
 
 ## What this Pi case helps me see
 
@@ -75,11 +75,11 @@ The reusable lesson is to ask two separate questions: **what does the system ret
 
 Compaction also cannot guarantee that a summary preserves every fact needed for future work. Pi's session may still contain older entries, but the active model request does not automatically receive all of them. If a later step needs a precise detail, the application must retain it in the active view or retrieve it from an available source.
 
-For a broader view of how Pi assembles the active branch with its system prompt, context files, tools, and skills, see the version-pinned [Pi sessions and context reference](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/sessions.md#L175-L218). This companion stays focused on the compaction path; branch summaries, extensions, and provider-overflow recovery are separate mechanisms.
+For a broader view of how Pi assembles the active branch with its system prompt, context files, tools, and skills, see the version-pinned [Pi sessions and context reference](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/sessions.md?plain=1#L52-L62). This companion stays focused on the compaction path; branch summaries, extensions, and provider-overflow recovery are separate mechanisms.
 
 ## References
 
-- Pi, [Compaction reference, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md), checked 2026-12-01.
-- Pi, [`compaction.ts`, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts), checked 2026-12-01.
-- Pi, [`agent-session.ts`, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/agent-session.ts), checked 2026-12-01.
-- Pi, [Sessions and context, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/sessions.md), checked 2026-12-01.
+- Pi, [Compaction reference, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/compaction.md), checked 2026-12-02.
+- Pi, [`compaction.ts`, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/compaction/compaction.ts), checked 2026-12-02.
+- Pi, [`agent-session.ts`, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/src/core/agent-session.ts), checked 2026-12-02.
+- Pi, [Sessions and context, v1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/sessions.md), checked 2026-12-02.

@@ -52,8 +52,8 @@ hard to maintain.
 Both alternatives start with the same refund request and end behind the same
 kind of approval boundary. The diagrams are separate because they describe two
 alternative designs, not a system that chooses between architectures at
-runtime. On a wide screen they sit side by side; on a narrow screen they stack
-in reading order.
+runtime. The diagrams sit side by side when the article has room for both.
+In a narrower column, they stack in reading order.
 
 <div class="agent101-flow-comparison" markdown="1">
 

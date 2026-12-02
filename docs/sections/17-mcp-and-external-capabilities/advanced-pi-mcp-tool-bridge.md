@@ -8,7 +8,7 @@ An MCP server can describe a tool, but that description is not automatically a t
 
 ## A shared plug still needs an adapter
 
-In the previous chapter, Northstar Books asked an MCP server for job listings. Now imagine Northstar is built on Pi. The server offers a `search_jobs` tool, but Pi's Agent cannot use that tool just because the server announced it.
+In [Chapter 17's main lesson](index.md), Northstar Books asked an MCP server for job listings. Now imagine Northstar is built on Pi. Before Pi's Agent can use the server's `search_jobs` tool, Pi must make it available to the Agent.
 
 The two sides speak related, but different, interfaces. MCP describes how a client can ask a server what tools it offers and request one of them. Pi's Agent expects tools in Pi's own format. Pi has to connect those pieces.
 
@@ -30,8 +30,6 @@ One detail belongs to Pi rather than MCP: Pi decides how its Agent gets access t
 
 I traced the official Pi source at release `v1.7.0`, commit [`fb0fe82`](https://github.com/earendil-works/pi/commit/fb0fe823539f6d04850f6e34748c01f01f212e1f), checked 2026-12-02. The three short diagrams follow discovery, registration, then one later call. The call path assumes Pi's `direct` exposure option; Pi's documented default in this release is `codemode`.
 
-<div class="agent101-wide-diagram" role="region" aria-label="Scrollable diagram: MCP tool discovery" tabindex="0" markdown="1">
-
 ```mermaid
 sequenceDiagram
     %% visual-id: pi-mcp-tool-discovery
@@ -45,12 +43,8 @@ sequenceDiagram
     Server-->>Client: Tool list
     Client-->>Ext: Discovered tools
 ```
-</div>
-<p>On a narrow screen, scroll this diagram horizontally to inspect all participants.</p>
 
 The extension passes the discovered description to Pi's tool adapter, which turns it into a Pi tool definition for the Agent. This is the seam between the shared MCP description and Pi's own tool interface.
-
-<div class="agent101-wide-diagram" role="region" aria-label="Scrollable diagram: Pi tool registration" tabindex="0" markdown="1">
 
 ```mermaid
 sequenceDiagram
@@ -64,12 +58,8 @@ sequenceDiagram
     Adapter-->>Ext: Pi tool definition
     Ext->>Agent: Register tool
 ```
-</div>
-<p>On a narrow screen, scroll this diagram horizontally to inspect all participants.</p>
 
 The final diagram follows one illustrative `search_jobs` call. In the pinned source, the adapter's execute handler calls the MCP client and converts the result. This call path assumes the `direct` exposure option; Pi's documented `v1.7.0` default is `codemode`.
-
-<div class="agent101-wide-diagram" role="region" aria-label="Scrollable diagram: MCP tool call and result" tabindex="0" markdown="1">
 
 ```mermaid
 sequenceDiagram
@@ -87,8 +77,6 @@ sequenceDiagram
     Client-->>Adapter: CallToolResult
     Adapter-->>Agent: Pi tool result
 ```
-</div>
-<p>On a narrow screen, scroll this diagram horizontally to inspect all participants.</p>
 
 The pinned source separates these responsibilities across four files:
 

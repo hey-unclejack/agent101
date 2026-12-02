@@ -15,10 +15,9 @@ request-and-result pattern, but do not use the same application-side handler.
 ## The model asks; the application does the work
 
 For the app-owned tools in this example, the application shows the model a
-short menu: search saved jobs, check a saved job's application deadline, or
-find the location of a posting. The model sees the person's question and
-these available tasks together, then returns a request for the task that
-fits.
+short menu with two options. It can search saved jobs, or check the deadline
+for one saved job. The search result includes the job's location. The model
+sees the person's question and the available tasks before requesting a task.
 
 For the Northstar Books question, the model might ask the application to check
 the deadline for “Customer Support Associate.” That request is not the lookup

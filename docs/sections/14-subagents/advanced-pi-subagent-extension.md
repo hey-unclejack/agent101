@@ -35,7 +35,7 @@ isolated context windows, and its source launches a separate process for each
 subagent invocation. That means the child has a separate conversation context;
 it does **not** mean the child is isolated from the computer or protected by a
 security sandbox. Its operating-system permissions still depend on how Pi and
-the extension are run. ([Pi `v1.7.0` README](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/README.md);
+the extension are run. ([Pi `v1.7.0` README](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/README.md?plain=1#L1-L12);
 [Pi security guidance](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/docs/security.md).)
 
 This example is useful because it makes the return path visible: parent tool
@@ -52,16 +52,16 @@ named agent profile. Pi's sample profiles are Markdown files with a name,
 description, optional model or tool settings, and instructions. The extension
 then builds the command-line arguments for the child. If the profile has
 instructions, it writes them to a temporary file and passes that file to the
-child; it appends the delegated task as the child's input. ([`resolveAgent`
-and agent discovery in `agents.ts`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/agents.ts#L108-L147);
-[`runSingleAgent` in `index.ts`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L340-L408).)
+child; it appends the delegated task as the child's input. ([`resolveAgent`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L331-L339);
+[profile fields in `agents.ts`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/agents.ts#L76-L102);
+[`runSingleAgent` in `index.ts`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L389-L434).)
 
 The child is started in JSON mode with session saving disabled. In plain terms,
 the extension asks the child to report structured event lines and does not
 reuse the parent's conversation session. These flags and the separate process
 are Pi's design choices; another framework could keep the child inside the
 same process, share some state, or transfer control another way. ([Pi
-`runSingleAgent`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L365-L372).)
+`runSingleAgent`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L389-L396).)
 
 ```mermaid
 sequenceDiagram
@@ -89,38 +89,37 @@ assistant, and tool-result messages. As new messages arrive, it can emit a
 partial update through Pi's extension API. That progress update and the final
 tool result are different: an update says what the extension has seen so far;
 the result arrives after the child run finishes. ([JSON event handling and
-stdout listener](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L417-L449);
-[process listeners](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L481-L505).)
+stdout listener](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L445-L477);
+[process listeners](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L512-L528).)
 
 The extension registers this capability as a tool, so the parent receives the
 child's answer through the normal tool-result path in its own run. The child
 does not take over the user-facing conversation in this example. That is why
 the parent can compare the returned list with its own larger task before
-deciding what to tell the user. ([Tool registration and `execute`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L572-L590);
-[single-task result](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L802-L834).)
+deciding what to tell the user. ([Tool registration and `execute`](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L610-L628);
+[single-task result](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L856-L889).)
 
 ## Returning a result also means reporting failure
 
 After the child exits, the extension records its exit code or termination
-signal. It classifies the child as completed, failed, or aborted, and returns
-the captured output as the tool result. The parent can then see a failure
-instead of receiving an ordinary-looking answer when the child did not finish
-successfully. ([Result classification](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L507-L528);
-[tool result construction](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L802-L834).)
+signal and classifies the result as completed, failed, or aborted. On success,
+the tool returns the child’s assistant output, subject to a length limit. On
+failure or cancellation, it returns an error description that can include
+partial output. ([Result classification](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L539-L561);
+[tool result construction](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L856-L889).)
 
-If the active subagent call is cancelled, the extension sends the child a termination signal; if
-the process does not stop within 5 seconds, it sends a stronger kill
-signal. It also removes the temporary prompt file during cleanup. These are
+If a call is cancelled while the child is still running, the extension sends
+a termination signal. If that signal was sent and the process is still
+running 5 seconds later, the extension forcibly terminates it. During cleanup
+it attempts to remove the temporary prompt file. These are
 process-management details in this example, not behavior required of every
-subagent system. ([Abort handling and cleanup](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L450-L466);
-[temporary-file cleanup](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L529-L541).)
+subagent system. ([Abort handling and cleanup](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L488-L495);
+[temporary-file cleanup](https://github.com/earendil-works/pi/blob/v1.7.0/packages/coding-agent/examples/extensions/subagent/index.ts#L562-L577).)
 
-This is also why a caller should care about the status as well as the text.
-The extension's result carries both captured messages and a status such as
-`completed`, `failed`, or `aborted`. An answer that arrived before a crash is
-not automatically a complete answer. Pi's example makes that distinction
-available to the parent; the parent still has to decide whether a partial
-result is useful or should be discarded.
+The tool result’s `details` preserve both the captured messages and a status
+such as `completed`, `failed`, or `aborted`. The error flag lets the parent
+recognize a failure or cancellation and decide whether any partial output is
+usable.
 
 The full extension is more than 1,000 lines because it also implements agent
 discovery, parallel and chained modes, concurrency limits, progress display,

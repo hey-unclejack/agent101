@@ -120,11 +120,13 @@ python3 todo_write.py
 python3 -m unittest -v
 ```
 
-The tests check that updates replace the current plan, invalid updates leave it intact, and the plan handler remains separate from the saved-job lookup. They verify the local application behavior, not a model's planning quality. The [complete runnable program](example/todo_write.py) is shown below.
+The tests check that updates replace the current plan, invalid updates leave it intact, and the plan handler remains separate from the saved-job lookup. They verify the local application behavior, not a model's planning quality. You can download [`todo_write.py`](example/todo_write.py).
 
-```python
---8<-- "sections/09-planning-and-task-decomposition/example/todo_write.py:complete-program"
-```
+??? note "Complete runnable program"
+
+    ```python
+    --8<-- "sections/09-planning-and-task-decomposition/example/todo_write.py:complete-program"
+    ```
 
 I now think of a plan as a small, inspectable part of the harness: it helps the Agent keep track of what it has proposed and what it has marked complete. The work still comes from its tools, and completion still needs evidence.
 

@@ -1,0 +1,18 @@
+{% set notes = notes_navigation %}
+{% set zh = i18n_page_locale == "zh-TW" %}
+<nav class="agent-notes-navigation" aria-label="{{ '系列閱讀導覽' if zh else 'Agent Notes reading navigation' }}">
+  <p><strong>{{ '接著讀' if zh else 'Keep reading' }}</strong></p>
+  <ul>
+    {% if notes.parent.url != page.url %}
+      <li>{{ '回到本章主文' if zh else 'Back to the main lesson' }} · <a href="{{ notes.parent.url | url }}">{{ notes.parent.title }}</a></li>
+    {% elif notes.previous %}
+      <li>{{ '上一篇必讀' if zh else 'Previous required chapter' }} · <a rel="prev" href="{{ notes.previous.url | url }}">{{ notes.previous.title }}</a></li>
+    {% endif %}
+    {% if notes.following %}
+      <li>{{ '下一篇必讀' if zh else 'Next required chapter' }} · <a href="{{ notes.following.url | url }}">{{ notes.following.title }}</a></li>
+    {% endif %}
+    {% for companion in notes.companions %}
+      <li><a href="{{ companion.url | url }}">{{ companion.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>

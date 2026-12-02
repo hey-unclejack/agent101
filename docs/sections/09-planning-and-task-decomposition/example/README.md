@@ -5,6 +5,10 @@ list through a `todo_write` handler. A separate handler reads one fictional
 Northstar Books job posting. The demo uses prepared tool requests and a prepared
 observation; it does not call a model or a real job board.
 
+## Get the example
+
+Save [todo_write.py](todo_write.py) and [test_todo_write.py](test_todo_write.py) in the same folder, or clone the [repository](https://github.com/hey-unclejack/agent101/tree/main/docs/sections/09-planning-and-task-decomposition/example) and open `docs/sections/09-planning-and-task-decomposition/example`. Run the commands below from that folder.
+
 ## Requirements
 
 - Python 3.10 or later
