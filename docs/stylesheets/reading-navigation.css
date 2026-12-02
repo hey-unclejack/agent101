@@ -3,3 +3,29 @@
   margin-block-start: 2rem;
   padding-block-start: 0.5rem;
 }
+
+.agent-notes-optional {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.md-nav--primary .md-nav__link .agent-notes-optional {
+  padding-inline-start: 0.65rem;
+  white-space: normal;
+}
+
+.agent-notes-optional-badge {
+  flex: none;
+  padding: 0.05em 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 0.25em;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.agent-notes-optional-title {
+  min-width: 0;
+}
