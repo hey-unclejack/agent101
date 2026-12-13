@@ -1,6 +1,6 @@
 {% set notes = notes_navigation %}
 {% set zh = i18n_page_locale == "zh-TW" %}
-<nav class="agent-notes-navigation" aria-label="{{ '系列閱讀導覽' if zh else 'Agent Notes reading navigation' }}">
+<nav class="agent-notes-navigation" aria-label="{{ '系列閱讀導覽' if zh else 'Series reading navigation' }}">
   <p><strong>{{ '接著讀' if zh else 'Keep reading' }}</strong></p>
   <ul>
     {% if notes.parent.url != page.url %}

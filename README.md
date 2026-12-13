@@ -2,12 +2,13 @@
 
 [繁體中文](README.zh-TW.md)
 
-Agent 101 is a bilingual series of 20 chapters on how AI agents work and how to build them. Start with a plain-language explanation, then follow the diagrams and runnable examples into the implementation. Many chapters include optional readings that trace a specific project, such as Pi, through versioned source code.
+Agent Notes is Agent 101's 20-chapter bilingual series on how AI agents work and how to build them. Start with a plain-language explanation, then follow the diagrams and runnable examples into the implementation. Many chapters include optional readings that trace a specific project, such as Pi, through versioned source code.
 
 ## Start reading
 
 - [English · Chapter 1: What Is an Agent?](https://hey-unclejack.github.io/agent101/agent-notes/01-what-is-an-agent/)
-- [Course outline and optional readings](docs/outline.md)
+- [Agent Notes outline and optional readings](docs/agent-notes/outline.md)
+- [Skill Notes outline](docs/skill-notes/outline.md)
 
 To try the code, start with [one model call](docs/agent-notes/05-making-a-model-call/example/README.md) or run the [local tool-use example](docs/agent-notes/07-tool-use/example/README.md) without a model or API key. The [capstone](docs/agent-notes/20-integrated-agent-capstone/index.md) brings the loop, a read-only search tool, and user approval together in a job-search Agent.
 
@@ -15,8 +16,8 @@ To try the code, start with [one model call](docs/agent-notes/05-making-a-model-
 
 | Path | Contents |
 | --- | --- |
-| [docs/outline.md](docs/outline.md) | Required chapters and optional reading registry |
 | [docs/agent-notes/](docs/agent-notes/) | English lessons, Traditional Chinese translations, and chapter-specific examples |
+| [docs/skill-notes/](docs/skill-notes/) | Series outline and introduction to building Agent Skills |
 | [mkdocs.yml](mkdocs.yml) | Site navigation and language configuration |
 
 ## Preview locally

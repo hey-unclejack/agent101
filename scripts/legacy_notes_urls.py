@@ -50,7 +50,7 @@ def on_post_build(config) -> None:
             if not source.is_file():
                 continue
             relative = source.relative_to(site / new_root)
-            old_path = old_root / relative
+            old_path = (prefix if relative.parts[0] == "outline" else old_root) / relative
             destination = site / old_path
             destination.parent.mkdir(parents=True, exist_ok=True)
 

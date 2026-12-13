@@ -1,0 +1,17 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Check assigned and missing meeting details against the transcript."
+  ],
+  "checks": [
+    {
+      "name": "Test the reference and an unsupported owner",
+      "command": [
+        "python3",
+        "-B",
+        "check.py"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "skill_name": "issue-brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make an engineering report from this email. I clicked Print in Chrome and the page went blank.",
+      "expected_output": "Action — Clicked Print\nObserved result — The page went blank\nEnvironment — Chrome",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make an engineering report from this email. I clicked Print and the page went blank. Could this be a Chrome issue?",
+      "expected_output": "Action — Clicked Print\nObserved result — The page went blank\nEnvironment — Not stated",
+      "files": []
+    }
+  ]
+}

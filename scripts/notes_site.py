@@ -5,7 +5,7 @@ import re
 
 from mkdocs.plugins import event_priority
 
-REQUIRED_PAGE = re.compile(r"^agent-notes/\d{2}-[^/]+/$")
+REQUIRED_PAGE = re.compile(r"^(agent-notes|skill-notes)/\d{2}-[^/]+/$")
 OPTIONAL_PAGE = re.compile(r"^agent-notes/\d{2}-[^/]+/advanced-[^/]+/$")
 LOCALIZED_ROOT = "zh-TW/"
 
@@ -19,7 +19,8 @@ def on_post_build(config):
     published = {
         source.removesuffix("index.md") if source.endswith("/index.md") else source.removesuffix(".md") + "/"
         for group in config.nav if isinstance(group, dict)
-        for item in group.get("Agent Notes", [])
+        for series in ("Agent Notes", "Skill Notes")
+        for item in group.get(series, [])
         for source in item.values()
     }
 
@@ -54,9 +55,11 @@ def on_page_context(context, page, config, nav):
     if page not in nav.pages or not (REQUIRED_PAGE.fullmatch(lesson) or OPTIONAL_PAGE.fullmatch(lesson)):
         return
 
+    series = lesson.split("/", 1)[0]
     chapters = [
         entry for entry in nav.pages
-        if REQUIRED_PAGE.fullmatch(entry.url.removeprefix(LOCALIZED_ROOT))
+        if (path := entry.url.removeprefix(LOCALIZED_ROOT)).startswith(f"{series}/")
+        and REQUIRED_PAGE.fullmatch(path)
     ]
     parent_url = page.url if REQUIRED_PAGE.fullmatch(lesson) else page.url.rsplit("/", 2)[0] + "/"
     position = next(i for i, entry in enumerate(chapters) if entry.url == parent_url)

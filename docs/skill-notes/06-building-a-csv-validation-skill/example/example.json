@@ -1,0 +1,28 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Check the required columns and locate the first occurrence of a repeated text identifier.",
+    "Verify that invalid data and unreadable files produce distinct results, without editing a roster."
+  ],
+  "checks": [
+    {
+      "name": "Check the valid roster",
+      "command": [
+        "python3",
+        "-B",
+        "validate-roster/scripts/validate.py",
+        "valid.csv"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "Check good, invalid and unreadable inputs",
+      "command": [
+        "python3",
+        "-B",
+        "test_validate.py"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

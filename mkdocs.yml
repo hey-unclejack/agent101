@@ -81,6 +81,13 @@ plugins:
             "18. Evaluation and Observability": "18. 評估與可觀測性"
             "19. Deployment and Operations": "19. 部署與營運"
             "20. Integrated Agent Capstone": "20. 整合 Agent 專題"
+            "Skill Notes Overview": "系列導讀"
+            "01. How Anthropic's Skill Creator Builds a Skill": "01. Anthropic 的 Skill Creator 如何建構 Skill"
+            "02. Can a Skill Improve Itself?": "02. Skill 能自我進化嗎？"
+            "03. Walking Through a Meeting Notes Skill": "03. 拆解一個整理會議筆記的 Skill"
+            "04. Building a Weekly Update Skill": "04. 動手做一個寫週報的 Skill"
+            "05. Building a Document Drafting Skill": "05. 動手做一個起草文件的 Skill"
+            "06. Building a CSV Validation Skill": "06. 動手做一個檢查 CSV 的 Skill"
             "06. (Optional) Dissecting Pi's Agent Loop": "06.（選讀）拆解 Pi 的 Agent Loop"
             "07. (Optional) Following One Pi Tool Call": "07.（選讀）跟著 Pi 的一次工具呼叫"
             "07. (Optional) How Pi Handles Tool Call Batches": "07.（選讀）Pi 如何處理多個工具呼叫"
@@ -160,3 +167,11 @@ nav:
       - "19. Deployment and Operations": agent-notes/19-deployment-and-operations/index.md
       - "19. (Optional) How Pi Prepares and Verifies a Release": agent-notes/19-deployment-and-operations/advanced-pi-release-process.md
       - "20. Integrated Agent Capstone": agent-notes/20-integrated-agent-capstone/index.md
+  - Skill Notes:
+      - "Skill Notes Overview": skill-notes/index.md
+      - "01. How Anthropic's Skill Creator Builds a Skill": skill-notes/01-how-anthropic-s-skill-creator-builds-a-skill/index.md
+      - "02. Can a Skill Improve Itself?": skill-notes/02-can-a-skill-improve-itself/index.md
+      - "03. Walking Through a Meeting Notes Skill": skill-notes/03-walking-through-a-meeting-notes-skill/index.md
+      - "04. Building a Weekly Update Skill": skill-notes/04-building-a-weekly-update-skill/index.md
+      - "05. Building a Document Drafting Skill": skill-notes/05-building-a-document-drafting-skill/index.md
+      - "06. Building a CSV Validation Skill": skill-notes/06-building-a-csv-validation-skill/index.md

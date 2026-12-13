@@ -1,0 +1,15 @@
+Decision brief — $project
+
+Decision requested
+$request
+
+Evidence
+$evidence
+
+Prerequisite
+$prerequisite
+
+Next action if approved
+$action
+Owner — $owner
+Due — $due

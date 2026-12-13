@@ -1,0 +1,9 @@
+{
+  "project": "East pickup pilot",
+  "request": "May we send the East invitations once the route check passes?",
+  "evidence": "Mei confirmed the desk hours. Jo wrote the first draft.",
+  "prerequisite": "The step-free route must pass. Lin plans to check it on Monday.",
+  "action": "Send the East invitations",
+  "owner": "Not stated — Who will send the invitations?",
+  "due": "Not stated — When should the invitations go out?"
+}

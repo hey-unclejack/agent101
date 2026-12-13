@@ -1,4 +1,4 @@
-# Agent 101 Outline
+# Agent Notes Outline
 
 1. What Is an Agent?
 2. LLM vs Agent
@@ -27,6 +27,7 @@ Optional readings deepen a numbered chapter without becoming new curriculum
 chapters. They do not change required chapter numbering, order, prerequisites,
 publication-prefix checks, or the order of later required chapters. A missing
 or unpublished optional reading must never block a later required chapter.
+Page paths are relative to `docs/`.
 
 | Chapter | English title | Page | Focus |
 | --- | --- | --- | --- |

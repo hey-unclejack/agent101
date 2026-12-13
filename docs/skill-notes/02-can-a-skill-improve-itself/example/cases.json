@@ -1,0 +1,51 @@
+{
+  "retry": {
+    "message": "I clicked Print in Chrome and got a blank page. I tried the same page in Safari and it printed fine.",
+    "facts": {
+      "Chrome": "failed",
+      "Safari": "worked"
+    },
+    "expected": [
+      "Chrome"
+    ],
+    "feedback": "List conditions of the failure. Keep the successful comparison in Observed result."
+  },
+  "tablet": {
+    "message": "I ran all the tests on my tablet. Print gave me a blank page in Edge.",
+    "facts": {
+      "tablet": "shared",
+      "Edge": "failed"
+    },
+    "expected": [
+      "tablet",
+      "Edge"
+    ]
+  },
+  "guess": {
+    "message": "The page went blank. Could this be a Chrome issue?",
+    "facts": {
+      "Chrome": "guess"
+    },
+    "expected": []
+  },
+  "holdout": {
+    "message": "Printing worked in Firefox. I switched to Edge and got a blank page.",
+    "facts": {
+      "Firefox": "worked",
+      "Edge": "failed"
+    },
+    "expected": [
+      "Edge"
+    ]
+  },
+  "next": {
+    "message": "I printed successfully in Chrome. Safari printed a blank page.",
+    "facts": {
+      "Chrome": "worked",
+      "Safari": "failed"
+    },
+    "expected": [
+      "Safari"
+    ]
+  }
+}

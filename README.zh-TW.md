@@ -2,12 +2,13 @@
 
 [English](README.md)
 
-Agent 101 是一套介紹 AI Agent 如何運作、如何實作的雙語筆記。全系列有 20 章。每章先用白話說明觀念，再透過圖表或可執行的範例拆解實作。部分章節另有選讀，可以對照固定版本的 Pi 等專案原始碼。
+Agent Notes 是 Agent 101 的雙語系列，共 20 章，介紹 AI Agent 如何運作與實作。每章先用白話說明觀念，再透過圖表或可執行的範例拆解實作。部分章節另有選讀，可以對照固定版本的 Pi 等專案原始碼。
 
 ## 從第 1 章開始
 
 - [第 1 章　什麼是 Agent？](https://hey-unclejack.github.io/agent101/zh-TW/agent-notes/01-what-is-an-agent/)
-- [課綱與選讀清單（英文）](docs/outline.md)
+- [Agent Notes 大綱與選讀清單（英文）](docs/agent-notes/outline.md)
+- [Skill Notes 大綱（英文）](docs/skill-notes/outline.md)
 
 想動手寫程式，可以從[呼叫一次模型](docs/agent-notes/05-making-a-model-call/example/README.zh-TW.md)開始，也可以先跑[本機工具範例](docs/agent-notes/07-tool-use/example/README.zh-TW.md)，無須呼叫模型或設定 API key。最後的[整合專題](docs/agent-notes/20-integrated-agent-capstone/index.zh-TW.md)以求職 Agent 串起模型循環、唯讀搜尋和使用者確認。
 
@@ -15,8 +16,8 @@ Agent 101 是一套介紹 AI Agent 如何運作、如何實作的雙語筆記。
 
 | 路徑 | 內容 |
 | --- | --- |
-| [docs/outline.md](docs/outline.md) | 必讀章節與選讀清單 |
 | [docs/agent-notes/](docs/agent-notes/) | 英文原文、繁體中文譯文與各章範例 |
+| [docs/skill-notes/](docs/skill-notes/) | 系列大綱與 Agent Skill 實作導讀 |
 | [mkdocs.yml](mkdocs.yml) | 網站導覽及語言設定 |
 
 ## 本機預覽

@@ -1,0 +1,39 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Find a regression in a proposed field rule and revise it using feedback.",
+    "Observe the difference between passing checks, activating a rule and restoring a saved version."
+  ],
+  "checks": [
+    {
+      "name": "No approval",
+      "command": [
+        "python3",
+        "-B",
+        "evolve.py"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "Activate and restore",
+      "command": [
+        "python3",
+        "-B",
+        "evolve.py",
+        "--approve"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "name": "Exercise the acceptance rule",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

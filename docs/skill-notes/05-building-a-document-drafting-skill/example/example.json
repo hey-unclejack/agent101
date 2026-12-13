@@ -1,0 +1,18 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Construct a decision brief by combining an asset with explicit values for unknown details.",
+    "Verify the filled layout and detect a skipped template slot separately from human fact checking."
+  ],
+  "checks": [
+    {
+      "name": "Check the saved draft and an omitted slot",
+      "command": [
+        "python3",
+        "-B",
+        "render.py"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

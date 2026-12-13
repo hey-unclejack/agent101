@@ -1,0 +1,17 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Verify placement of the same Friday evidence across two different headings without adding a script to the skill."
+  ],
+  "checks": [
+    {
+      "name": "Check the report and move a blocker",
+      "command": [
+        "python3",
+        "-B",
+        "check.py"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

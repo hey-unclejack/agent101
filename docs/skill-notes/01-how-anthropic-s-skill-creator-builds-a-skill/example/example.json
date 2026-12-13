@@ -1,0 +1,17 @@
+{
+  "runtime": "Python 3.10+",
+  "learning_objectives": [
+    "Locate the change from a browser mention to reported use in the skill instructions.",
+    "Compare the expected reports for two nearly identical customer messages."
+  ],
+  "checks": [
+    {
+      "name": "Display the instruction change and expected reports",
+      "command": [
+        "python3",
+        "compare.py"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}
